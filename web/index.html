@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#7a5238"><title>나의 다이어리</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%94%3C/text%3E%3C/svg%3E"><style>*{box-sizing:border-box}
+:root{--desk:#efe6d2;--cover:#7a5238;--paper:#fffaf0;--ink:#3b2a1d;--sub:#8a7560;--line:#e4d6bd;--accent:#8b5e3c;--accent-ink:#fff;--hl:#fbefd0;--tabink:#fff;--t1:#c0794a;--t2:#d49a3f;--t3:#7c9a5b;--t4:#4f8f8a;--t5:#7a6aa8;--t6:#8a7560;--danger:#c0392b}
+body.skin-mono{--desk:#d9d9d9;--cover:#2b2b2b;--paper:#fff;--ink:#111;--sub:#666;--line:#d0d0d0;--accent:#222;--accent-ink:#fff;--hl:#efefef;--tabink:#fff;--t1:#111;--t2:#333;--t3:#555;--t4:#777;--t5:#999;--t6:#bbb}
+body.skin-pink{--desk:#fde7ee;--cover:#e58aa6;--paper:#fffafb;--ink:#4a2b36;--sub:#a07888;--line:#f6d3de;--accent:#e0698f;--hl:#ffe9f0;--t1:#f08aa8;--t2:#f5a9bd;--t3:#e8a0d0;--t4:#c9a0e8;--t5:#f0b48a;--t6:#d98aa0}
+body.skin-mint{--desk:#e3f5ee;--cover:#6fbfa3;--paper:#fafffd;--ink:#25443a;--sub:#6f9488;--line:#cfeadf;--accent:#3fa585;--hl:#e3f8ef;--t1:#6fcfae;--t2:#8fd9a8;--t3:#5fc2c9;--t4:#8ccf8f;--t5:#a7dcc6;--t6:#6fa898}
+body.skin-sky{--desk:#e3f0fb;--cover:#6aa6dc;--paper:#fafdff;--ink:#213a52;--sub:#6d8aa6;--line:#d2e5f6;--accent:#3d8bd6;--hl:#e6f2fd;--t1:#6fb3ee;--t2:#8cc4f0;--t3:#7da7e8;--t4:#6cc4d6;--t5:#9cb6ee;--t6:#6d9bc4}
+body.skin-lavender{--desk:#efe8fa;--cover:#9b84cf;--paper:#fcfaff;--ink:#3a2f57;--sub:#8a7cab;--line:#e3dbf3;--accent:#8062c4;--hl:#f0eafb;--t1:#a98ee0;--t2:#c0a6ec;--t3:#9aa6ee;--t4:#b48ad8;--t5:#d1a6e6;--t6:#8c7cb4}
+body.skin-dark{--desk:#14161a;--cover:#23262d;--paper:#2b2f38;--ink:#e8e8ec;--sub:#9aa0ab;--line:#3b404b;--accent:#5b8def;--accent-ink:#fff;--hl:#343946;--t1:#3d5a9c;--t2:#4a6a9c;--t3:#3a7a7a;--t4:#5a5a9c;--t5:#7a5a9c;--t6:#555d6e;--danger:#e0675a}
+html,body{margin:0;height:100%;background:var(--desk);color:var(--ink);font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--accent)}
+.btn{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 13px}.btn:hover{background:var(--hl)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}.btn.s{padding:3px 9px;font-size:13px}.btn.wide{width:100%;margin-top:14px;padding:10px}.btn.on{background:var(--hl);outline:2px solid var(--accent)}
+.in{font:inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;padding:7px 9px;min-width:0}.in.sm{padding:3px 6px;font-size:13px}textarea.in{width:100%;resize:vertical}
+.dim{color:var(--sub);font-size:13px}.grow{flex:1}.row{display:flex;gap:6px;align-items:center}.col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* ---- 표지(로그인) ---- */
+.cover{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cover);padding:20px}.coverbox{background:var(--paper);width:min(400px,94vw);border-radius:14px;padding:26px 28px;box-shadow:0 14px 44px rgba(0,0,0,.35);text-align:left}
+.coverbox .logo{font-size:56px;text-align:center}.coverbox h1{margin:4px 0 2px;text-align:center;font-size:24px}.coverbox .sub{text-align:center;color:var(--sub);margin:4px 0 12px}.coverbox label{display:block;margin:10px 0 4px;font-weight:700;font-size:13.5px}.coverbox .in{width:100%}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:13.5px}.code{font:700 22px Consolas,monospace;letter-spacing:2px;text-align:center;background:var(--hl);border:2px dashed var(--accent);border-radius:10px;padding:12px;margin:10px 0}.warnbox{background:var(--hl);border-left:4px solid var(--danger);padding:9px 12px;border-radius:4px;line-height:1.6}
+/* ---- 다이어리 책 ---- */
+.book{position:relative;max-width:1260px;margin:10px auto;height:calc(100vh - 20px);background:var(--cover);border-radius:16px;padding:12px 92px 14px 38px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.rings{position:absolute;left:12px;top:64px;bottom:40px;width:24px;background:radial-gradient(circle at 12px 11px,#e8e8e8 0 5px,#8a8a8a 6px 7px,transparent 8px) 0 0/24px 40px repeat-y;opacity:.9;pointer-events:none}
+.mtabs{display:flex;gap:3px;align-items:flex-end;flex-wrap:nowrap;overflow-x:auto;padding:0 6px;min-height:28px}.mtabs .yr{color:var(--accent-ink);font-weight:700;margin-right:8px;white-space:nowrap;display:flex;align-items:center;gap:4px}.mtabs .yr .btn{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
+.mt{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:8px 8px 0 0;padding:5px 11px;font-size:13px;white-space:nowrap}.mt.on{background:var(--paper);color:var(--ink);font-weight:700}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 8px;background:var(--paper);border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}.brand{font-weight:700;font-size:16px;white-space:nowrap}.navc{display:flex;gap:5px;align-items:center;flex:1;justify-content:center;flex-wrap:wrap}.titlebtn{background:transparent;border:0;font-size:19px;font-weight:700;color:var(--ink);padding:2px 10px;border-radius:8px}.titlebtn:hover{background:var(--hl)}.acts{display:flex;gap:6px;align-items:center}
+.paperwrap{position:relative;flex:1;min-height:0;perspective:2200px;background:var(--paper);border-radius:0 0 10px 10px;overflow:hidden}
+.paper{position:absolute;inset:0;overflow:auto;padding:16px 22px 26px;background:var(--paper);background-image:linear-gradient(to right,rgba(0,0,0,.05),transparent 14px)}
+.ghost{z-index:20;pointer-events:none;backface-visibility:hidden;box-shadow:0 0 30px rgba(0,0,0,.35);background-image:linear-gradient(to right,rgba(0,0,0,.08),rgba(0,0,0,0) 30%)}
+.ghost.fwd{transform-origin:left center;animation:turnF .75s cubic-bezier(.5,.1,.3,1) forwards}.ghost.back{transform-origin:right center;animation:turnB .75s cubic-bezier(.5,.1,.3,1) forwards}
+@keyframes turnF{0%{transform:rotateY(0);opacity:1}85%{opacity:1}100%{transform:rotateY(-110deg);opacity:0}}@keyframes turnB{0%{transform:rotateY(0);opacity:1}85%{opacity:1}100%{transform:rotateY(110deg);opacity:0}}
+.stabs{position:absolute;right:6px;top:66px;display:flex;flex-direction:column;gap:7px}.stab{width:78px;white-space:nowrap;border:0;border-radius:0 12px 12px 0;padding:11px 4px 11px 10px;text-align:left;font-weight:700;font-size:13.5px;color:var(--tabink);box-shadow:2px 2px 4px rgba(0,0,0,.25);transition:transform .15s,width .15s;margin-left:-8px}.stab:hover{transform:translateX(4px)}.stab.on{width:86px;transform:translateX(0);outline:2px solid rgba(255,255,255,.6)}
+.t-day{background:var(--t1)}.t-week{background:var(--t2)}.t-month{background:var(--t3)}.t-contacts{background:var(--t4)}.t-vault{background:var(--t5)}.t-settings{background:var(--t6)}
+/* ---- 일별 ---- */
+.daygrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px}.sechd{font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--accent)}
+.hr{display:flex;border-bottom:1px solid var(--line);padding:3px 0}.hl{width:52px;color:var(--sub);font-size:12.5px;padding-top:9px;flex:none}.hc{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.ent{display:flex;gap:4px;align-items:flex-start;flex-wrap:wrap}.etx{flex:1;min-width:160px;min-height:30px;border:0;background:transparent;resize:none;color:var(--ink);font:inherit;padding:6px 4px;line-height:1.5;overflow:hidden}.etx:focus{outline:0;background:var(--hl);border-radius:6px}
+.mk,.pen,.del{border:0;background:transparent;font-size:17px;padding:4px 5px;opacity:.55;border-radius:6px}.mk.has{opacity:1}.mk:hover,.pen:hover,.del:hover{opacity:1;background:var(--hl)}.pen{font-size:16px}.del{font-size:13px}
+.addent{position:absolute;right:0;bottom:-2px;border:0;background:transparent;color:var(--sub);opacity:0;font-size:15px}.hr:hover .addent{opacity:.8}.inks{width:100%;display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 6px 30px}.ink{height:56px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.markpop{position:fixed;z-index:80;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;width:min(300px,calc(100vw - 16px));box-shadow:0 6px 24px rgba(0,0,0,.3)}.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.markpop button{border:0;background:transparent;font-size:23px;padding:5px 0;border-radius:8px}.markpop button:hover,.markpop button.on{background:var(--hl)}.markpop .none{width:100%;font-size:12.5px;color:var(--sub);margin-top:4px;border-top:1px solid var(--line);border-radius:0;padding:6px}
+.side .box,.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--paper)}.notes{min-height:90px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--sub);cursor:pointer;margin:8px 0;line-height:1.6}.drop.over,.drop:hover{border-color:var(--accent);background:var(--hl)}
+.gallery{display:flex;flex-wrap:wrap;gap:6px}.th{width:92px;height:92px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:pointer}.th img{width:100%;height:100%;object-fit:cover;display:block}.th.ink img{object-fit:contain}
+/* ---- 주별 / 월별 ---- */
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:100%}.wd{border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;display:flex;flex-direction:column;min-height:260px;background:var(--paper)}.wd:hover{background:var(--hl)}.wd.today{outline:2px solid var(--accent)}.wd.sun .wdh b,.wd.sun .wdh span{color:#d9534f}.wd.sat .wdh b,.wd.sat .wdh span{color:#3d8bd6}
+.wdh{display:flex;align-items:baseline;gap:5px;border-bottom:1px solid var(--line);padding-bottom:4px}.wdh b{font-size:22px}.wdh span{color:var(--sub)}.mi{font-style:normal;font-size:18px;cursor:help;margin-right:1px}.mi.s{font-size:13px}.micons{min-height:24px;padding:3px 0;line-height:1.2}.wlist{flex:1;overflow:hidden;font-size:12.5px}.wl1{padding:2px 0;border-bottom:1px dotted var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm{color:var(--sub);font-size:11.5px;margin-right:3px}.wnote{font-size:12px;color:var(--sub);background:var(--hl);border-radius:6px;padding:4px 6px;margin-top:5px}.wfoot{font-size:12px;color:var(--sub);min-height:16px;margin-top:4px}
+.monthgrid{display:flex;flex-direction:column;height:100%}.mh{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-weight:700;padding:4px 0;color:var(--sub)}.mh .sun{color:#d9534f}.mh .sat{color:#3d8bd6}.mbody2{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(80px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mc{background:var(--paper);padding:4px 6px;cursor:pointer;min-width:0;overflow:hidden}.mc:hover{background:var(--hl)}.mc.out{opacity:.4}.mc.today{box-shadow:inset 0 0 0 2px var(--accent)}.mc.sun .mn{color:#d9534f}.mc.sat .mn{color:#3d8bd6}.mn{font-weight:700;display:flex;justify-content:space-between}.mdots{display:flex;gap:5px;align-items:center;color:var(--sub);font-size:11.5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+/* ---- 주소록 / 보관함 / 설정 ---- */
+.chead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.chead .in{width:230px}.vh{font-weight:700;font-size:17px}.ctwrap{overflow:auto;margin-top:8px}.ctable{width:100%;border-collapse:collapse}.ctable th{text-align:left;background:var(--hl);padding:7px 8px;position:sticky;top:0;font-size:13px;color:var(--accent)}.ctable td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.ctable tbody tr:hover{background:var(--hl);cursor:pointer}.cm{color:var(--sub);font-size:13px}
+.vlock{max-width:380px;margin:40px auto;text-align:center}.vlock .vicon{font-size:56px}.vlock .in{width:100%;margin:6px 0}.vlock label{display:block;text-align:left;font-weight:700;margin-top:10px;font-size:13.5px}.note{margin-top:10px;background:var(--hl);border-left:4px solid var(--accent);padding:8px 12px;border-radius:4px;color:var(--sub)}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setgrid .wide{grid-column:1/-1}.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.skinchip{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--paper)}.skinchip.on{border-color:var(--accent);background:var(--hl)}.skinchip i{width:16px;height:16px;border-radius:50%;display:inline-block}.skinchip span{margin-left:6px;font-size:13px}
+.sk-mono i:nth-child(1){background:#111}.sk-mono i:nth-child(2){background:#888}.sk-mono i:nth-child(3){background:#fff;border:1px solid #bbb}.sk-cream i:nth-child(1){background:#7a5238}.sk-cream i:nth-child(2){background:#d49a3f}.sk-cream i:nth-child(3){background:#fffaf0;border:1px solid #ccc}.sk-pink i:nth-child(1){background:#e58aa6}.sk-pink i:nth-child(2){background:#f5a9bd}.sk-pink i:nth-child(3){background:#fffafb;border:1px solid #ccc}.sk-mint i:nth-child(1){background:#6fbfa3}.sk-mint i:nth-child(2){background:#8fd9a8}.sk-mint i:nth-child(3){background:#fafffd;border:1px solid #ccc}.sk-sky i:nth-child(1){background:#6aa6dc}.sk-sky i:nth-child(2){background:#8cc4f0}.sk-sky i:nth-child(3){background:#fafdff;border:1px solid #ccc}.sk-lavender i:nth-child(1){background:#9b84cf}.sk-lavender i:nth-child(2){background:#c0a6ec}.sk-lavender i:nth-child(3){background:#fcfaff;border:1px solid #ccc}.sk-dark i:nth-child(1){background:#23262d}.sk-dark i:nth-child(2){background:#5b8def}.sk-dark i:nth-child(3){background:#2b2f38;border:1px solid #666}
+.form2{display:grid;grid-template-columns:1fr;gap:4px}.form2 label{font-weight:700;font-size:13px;margin-top:6px}.form2 .in{width:100%}.rad{display:block;margin:8px 0;line-height:1.5}
+/* ---- 대화상자 / 토스트 / 툴팁 ---- */
+#modal{display:none;position:fixed;inset:0;background:rgba(10,10,15,.5);z-index:100;align-items:center;justify-content:center;padding:10px}#modal.show{display:flex}#modal.dark{background:rgba(0,0,0,.88)}
+.mbox{background:var(--paper);color:var(--ink);border-radius:14px;width:min(440px,96vw);max-height:92vh;overflow:auto;padding:18px;box-shadow:0 12px 44px rgba(0,0,0,.4)}.mbox.wideb{width:min(560px,96vw)}.mtxt{line-height:1.65}.mbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.penbox{background:var(--paper);border-radius:14px;padding:12px;max-width:98vw;max-height:96vh;overflow:auto}.pentool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.pc{display:flex;gap:4px;align-items:center}.sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #aaa}#pcv{background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair;display:block}.pw{font-size:13px;display:flex;align-items:center;gap:4px}
+.lightbox{width:96vw;height:94vh;display:flex;flex-direction:column;color:#fff}.lbtop{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}.lbimg{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:0}.lbimg img{max-width:84vw;max-height:80vh;object-fit:contain}.lbn{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:26px;border-radius:50%;width:46px;height:46px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw}#toast.show{opacity:1}#toast.bad{background:var(--danger);color:#fff}
+#tip{display:none;position:fixed;z-index:150;background:#222;color:#fff;border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.5;pointer-events:none;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.bye{text-align:center;padding:90px 20px;font-size:60px}.bye h2{font-size:22px}.bye p{font-size:15px;color:var(--sub)}
+@media (max-width:900px){.daygrid{grid-template-columns:1fr}.weekgrid{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.setgrid{grid-template-columns:1fr}.book{padding:8px 64px 8px 14px;margin:0;border-radius:0;height:100vh}.rings{display:none}.stab{width:62px;font-size:12px;padding:9px 3px 9px 7px}.stab.on{width:68px}.brand{display:none}.mc{padding:2px 3px}.mi{font-size:15px}.hl{width:44px}}
+@media print{.book{box-shadow:none}}
+
+.ver{text-align:center;color:var(--sub);font-size:12.5px;margin-bottom:6px}.verb{font-weight:400;font-size:11px;color:var(--sub);margin-left:4px}.ptools{display:flex;gap:4px;flex-wrap:wrap}.pt.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.pentool b{min-width:22px;text-align:right;display:inline-block}.pw input[type=range]{width:110px}
+label.drop{display:block}label.btn{display:inline-block;cursor:pointer}
+</style></head>
+<body class="skin-cream"><div id="app"></div><div id="modal"></div><div id="toast"></div><div id="tip"></div>
+<script>
+'use strict';
+/* ===================== 나의 다이어리 - 공통 핵심 (저장소 / 암호 / 압축 / CSV / 연락처 병합) ===================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const pad = n => String(n).padStart(2, '0');
+const toD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const fD = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addD = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return fD(d); };
+const todayS = () => fD(new Date());
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const dowOf = s => toD(s).getDay();
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+const enc = new TextEncoder(), dec = new TextDecoder();
+const APP_VERSION = '1.2.0';
+// 중요 표시 아이콘 (키 → 그림, 이름). 저장된 키는 그대로 유지되므로 예전 기록도 그대로 보입니다.
+const MARK_LIST = [['star', '⭐', '별'], ['star2', '🌟', '반짝 별'], ['heart', '❤️', '하트'], ['heart2', '💛', '노랑 하트'], ['heart3', '💚', '초록 하트'], ['fire', '🔥', '불꽃'],
+  ['clover', '🍀', '네잎클로버'], ['shamrock', '☘️', '세잎클로버'], ['flower', '🌸', '벚꽃'], ['rainbow', '🌈', '무지개'], ['sun', '☀️', '해'], ['moon', '🌙', '달'],
+  ['pin', '📌', '핀'], ['flag', '🚩', '깃발'], ['alert', '❗', '느낌표'], ['check', '✅', '완료'], ['bell', '🔔', '알림'], ['idea', '💡', '아이디어'],
+  ['cake', '🎂', '생일'], ['gift', '🎁', '선물'], ['party', '🎉', '축하'], ['note', '🎵', '음악'], ['plane', '✈️', '여행'], ['hospital', '🏥', '병원'],
+  ['work', '💼', '업무'], ['book', '📚', '공부'], ['grad', '🎓', '졸업·시험'], ['cart', '🛒', '쇼핑'], ['meal', '🍽️', '식사'], ['money', '💰', '돈'],
+  ['phone', '📞', '전화'], ['run', '🏃', '운동'], ['car', '🚗', '이동'], ['home', '🏠', '집'], ['coffee', '☕', '커피'], ['dog', '🐶', '반려동물']];
+const MARKS = Object.fromEntries(MARK_LIST.map(m => [m[0], m[1]])), MARK_NAMES = Object.fromEntries(MARK_LIST.map(m => [m[0], m[2]]));
+const SKINS = [['mono', '모노 (흑백)'], ['cream', '크림 클래식'], ['pink', '파스텔 핑크'], ['mint', '파스텔 민트'], ['sky', '파스텔 하늘'], ['lavender', '파스텔 라벤더'], ['dark', '다크']];
+const guessMime = n => { const e = (String(n).split('.').pop() || '').toLowerCase(); return ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif', avif: 'image/avif' })[e] || 'application/octet-stream'; };
+async function materialize(f, name) { const buf = await f.arrayBuffer(); return new Blob([buf], { type: f.type || guessMime(name || f.name || '') }); }   // 안드로이드: 파일 참조가 아니라 실제 내용을 복사해서 저장
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); }
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const fmtBytes = n => n < 1024 ? n + 'B' : n < 1048576 ? (n / 1024).toFixed(0) + 'KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + 'MB' : (n / 1073741824).toFixed(2) + 'GB';
+
+/* ---------------- 저장소 : 서버(Windows 실행기) 또는 IndexedDB(Android·브라우저) ---------------- */
+let _idb;
+const idbOpen = () => _idb || (_idb = new Promise((res, rej) => { const r = indexedDB.open('mydiary', 1); r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('img'); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+const idbGet = (st, k) => idbOpen().then(db => new Promise((res, rej) => { const q = db.transaction(st).objectStore(st).get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
+const idbPut = (st, k, v) => idbOpen().then(db => new Promise((res, rej) => { const t = db.transaction(st, 'readwrite'); t.objectStore(st).put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+const idbDel = (st, k) => idbOpen().then(db => new Promise((res, rej) => { const t = db.transaction(st, 'readwrite'); t.objectStore(st).delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+const idbClear = st => idbOpen().then(db => new Promise((res, rej) => { const t = db.transaction(st, 'readwrite'); t.objectStore(st).clear(); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+
+/* ---------------- 폴더 저장 (Windows Edge/Chrome : 내가 고른 폴더에 파일로 저장) ---------------- */
+const FSA_OK = typeof window.showDirectoryPicker === 'function';
+const IMG_EXTS = ['.png', '.jpg', '.gif', '.webp', '.bmp', '.heic', '.avif', '.bin'];
+const extOfMime = m => ({ 'image/png': '.png', 'image/jpeg': '.jpg', 'image/jpg': '.jpg', 'image/gif': '.gif', 'image/webp': '.webp', 'image/bmp': '.bmp', 'image/heic': '.heic', 'image/heif': '.heic', 'image/avif': '.avif' })[String(m || '').split(';')[0].toLowerCase()] || '.bin';
+function makeFsa(cfg) {
+  const F = {
+    cfg, data: cfg.data, img: cfg.img || null, names: {}, lastBackup: 0,
+    async perm(ask) { for (const h of [this.data, this.img]) { if (!h) continue; const o = { mode: 'readwrite' }; let st = await h.queryPermission(o); if (st !== 'granted' && ask) st = await h.requestPermission(o); if (st !== 'granted') return false; } return true; },
+    async imgDir() { return this.img || await this.data.getDirectoryHandle('images', { create: true }); },
+    async hasDB() { try { await this.data.getFileHandle('diary_data.json'); return true; } catch (e) { return false; } },
+    async readDB() { try { const fh = await this.data.getFileHandle('diary_data.json'); return JSON.parse(await (await fh.getFile()).text()); } catch (e) { if (e && e.name === 'NotFoundError') return null; throw e; } },
+    async writeDB(db) { const fh = await this.data.getFileHandle('diary_data.json', { create: true }); const w = await fh.createWritable(); await w.write(JSON.stringify(db)); await w.close(); this.rotate(db); },
+    async rotate(db) { const now = Date.now(); if (now - this.lastBackup < 3600e3) return; this.lastBackup = now; try { const bd = await this.data.getDirectoryHandle('backups', { create: true }); const d = new Date(); const nm = `diary_data_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`; const fh = await bd.getFileHandle(nm, { create: true }); const w = await fh.createWritable(); await w.write(JSON.stringify(db)); await w.close(); const names = []; for await (const [n] of bd.entries()) names.push(n); names.sort(); for (const n of names.slice(0, -8)) await bd.removeEntry(n); } catch (e) { } },
+    async putImage(id, blob) { const dir = await this.imgDir(); for (const e of IMG_EXTS) { try { await dir.removeEntry(id + e); } catch (_) { } } const fh = await dir.getFileHandle(id + extOfMime(blob.type), { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); delete this.names[id]; },
+    async getImage(id) { const dir = await this.imgDir(); for (const n of (this.names[id] ? [this.names[id]] : IMG_EXTS.map(e => id + e))) { try { const fh = await dir.getFileHandle(n); this.names[id] = n; return await fh.getFile(); } catch (_) { } } return null; },
+    async delImage(id) { const dir = await this.imgDir(); for (const e of IMG_EXTS) { try { await dir.removeEntry(id + e); } catch (_) { } } delete this.names[id]; },
+    async wipe() { const dir = await this.imgDir(); const names = []; for await (const [n] of dir.entries()) names.push(n); for (const n of names) { try { await dir.removeEntry(n, { recursive: true }); } catch (_) { } } try { await this.data.removeEntry('diary_data.json'); } catch (_) { } try { await this.data.removeEntry('backups', { recursive: true }); } catch (_) { } }
+  };
+  return F;
+}
+let Fsa = null;
+const Host = {
+  mode: 'idb', token: '', info: {}, urls: {},
+  async init() {
+    const k = new URLSearchParams(location.search).get('k');
+    if (k) { try { const r = await fetch('/api/hello', { headers: { 'X-Token': k } }); if (r.ok) { this.mode = 'server'; this.token = k; this.info = await r.json(); return; } } catch (e) { } }
+    this.mode = 'idb'; await idbOpen();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+    if (FSA_OK) { try { const cfg = await idbGet('kv', 'fsa'); if (cfg && cfg.data) { Fsa = makeFsa(cfg); this.mode = (await Fsa.perm(false)) ? 'fsa' : 'fsa-locked'; } } catch (e) { } }
+  },
+  async api(path, opt = {}) { opt.headers = Object.assign({ 'X-Token': this.token }, opt.headers || {}); const r = await fetch(path, opt); if (!r.ok) throw new Error('서버 오류 ' + r.status); return r; },
+  async loadDB() { if (this.mode === 'fsa') return await Fsa.readDB(); if (this.mode === 'server') return (await (await this.api('/api/db')).json()); return (await idbGet('kv', 'db')) || null; },
+  async saveDB(db) { if (this.mode === 'fsa') { await Fsa.writeDB(db); return; } if (this.mode === 'server') await this.api('/api/db', { method: 'PUT', body: JSON.stringify(db), headers: { 'Content-Type': 'application/json' } }); else await idbPut('kv', 'db', JSON.parse(JSON.stringify(db))); },
+  async putImage(id, blob) { if (this.mode === 'fsa') { await Fsa.putImage(id, blob); return; } if (this.mode === 'server') await this.api('/api/image/' + id, { method: 'PUT', body: blob, headers: { 'Content-Type': blob.type || 'application/octet-stream' } }); else await idbPut('img', id, blob); },
+  async getImage(id) { if (this.mode === 'fsa') return await Fsa.getImage(id); if (this.mode === 'server') return await (await this.api('/api/image/' + id)).blob(); return await idbGet('img', id); },
+  async delImage(id) { if (this.mode === 'fsa') { await Fsa.delImage(id); } else if (this.mode === 'server') { try { await this.api('/api/image/' + id, { method: 'DELETE' }); } catch (e) { } } else await idbDel('img', id); delete this.urls[id]; },
+  async wipe() { if (this.mode === 'fsa') { await Fsa.wipe(); await idbDel('kv', 'db'); await idbClear('img'); } else if (this.mode === 'server') await this.api('/api/wipe', { method: 'POST' }); else { await idbClear('kv'); await idbClear('img'); } this.urls = {}; },
+  async imgURL(id) {
+    if (this.urls[id]) return this.urls[id];
+    if (this.mode === 'server') return this.urls[id] = `/api/image/${id}?k=${encodeURIComponent(this.token)}`;
+    if (this.mode === 'fsa') { const f = await Fsa.getImage(id); return f ? (this.urls[id] = URL.createObjectURL(f)) : ''; }
+    const b = await idbGet('img', id); return b ? (this.urls[id] = URL.createObjectURL(b)) : '';
+  }
+};
+
+/* ---------------- 저장 폴더 연결 / 옮기기 / 해제 ---------------- */
+async function connectFolders(data, img, how, onProgress) {          // how: 'migrate' = 지금 데이터를 새 폴더로 옮김, 'use' = 새 폴더에 있는 데이터를 사용
+  const F = makeFsa({ data, img: img || null });
+  if (how === 'migrate') {
+    if (await F.hasDB()) { const old = await F.data.getFileHandle('diary_data.json'); const t = await (await old.getFile()).text(); const bk = await F.data.getFileHandle('diary_data.before-' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '.json', { create: true }); const w = await bk.createWritable(); await w.write(t); await w.close(); }
+    await F.writeDB(DB); let n = 0;
+    for (const im of DB.images) { const b = await Host.getImage(im.id); if (b) await F.putImage(im.id, b); n++; if (onProgress) onProgress(n, DB.images.length); }
+  }
+  await idbPut('kv', 'fsa', { data, img: img || null }); Fsa = F; Host.mode = 'fsa'; Host.urls = {};
+  if (how === 'use') { const d = await F.readDB(); return d; }
+  return DB;
+}
+async function disconnectFolders(copyBack, onProgress) {
+  if (copyBack) { await idbPut('kv', 'db', JSON.parse(JSON.stringify(DB))); let n = 0; for (const im of DB.images) { const b = await Fsa.getImage(im.id); if (b) await idbPut('img', im.id, new Blob([await b.arrayBuffer()], { type: im.mime || b.type })); n++; if (onProgress) onProgress(n, DB.images.length); } }
+  await idbDel('kv', 'fsa'); Fsa = null; Host.mode = 'idb'; Host.urls = {};
+}
+
+/* ---------------- 데이터 모양 / 자동 저장 ---------------- */
+const defaultDB = () => ({ v: 1, account: null, settings: { skin: 'cream', weekStart: 1, dayStart: 6, dayEnd: 23, penColor: '#222222' }, entries: [], days: {}, images: [], contacts: [], vault: null, vaultItems: undefined });
+let DB = defaultDB(); let _saveT = null, _saveBusy = Promise.resolve();
+function scheduleSave() { clearTimeout(_saveT); _saveT = setTimeout(flushSave, 350); setSaveState('저장 중…'); }
+async function flushSave() { clearTimeout(_saveT); _saveBusy = _saveBusy.then(() => Host.saveDB(DB)).then(() => setSaveState('저장됨')).catch(e => setSaveState('저장 실패: ' + e.message)); return _saveBusy; }
+function setSaveState(t) { const e = $('#savestate'); if (e) e.textContent = t; }
+
+/* ---------------- 암호 (WebCrypto) ---------------- */
+async function pbkdf2(pw, salt, iter) { const k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, k, 256)); }
+async function makeHash(pw, iter = 250000) { const salt = crypto.getRandomValues(new Uint8Array(16)); return { salt: b64(salt), iter, hash: b64(await pbkdf2(pw, salt, iter)) }; }
+async function checkHash(pw, h) { if (!h) return false; const x = await pbkdf2(pw, unb64(h.salt), h.iter); const y = unb64(h.hash); if (x.length !== y.length) return false; let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i]; return d === 0; }
+const normAns = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+async function aesKey(pw, salt, iter) { const bits = await pbkdf2(pw, salt, iter); return crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['encrypt', 'decrypt']); }
+async function vaultSeal(obj, pw, iter = 310000) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const key = await aesKey(pw, salt, iter); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)))); return { salt: b64(salt), iter, iv: b64(iv), ct: b64(ct) }; }
+async function vaultOpen(blob, pw) { try { const key = await aesKey(pw, unb64(blob.salt), blob.iter); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(blob.iv) }, key, unb64(blob.ct)); return JSON.parse(dec.decode(pt)); } catch (e) { return null; } }
+
+/* ---------------- ZIP 만들기 / 읽기 (백업 파일) ---------------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+async function crc32Blob(blob) { let c = 0xFFFFFFFF; const rd = blob.stream().getReader(); for (; ;) { const { done, value } = await rd.read(); if (done) break; for (let i = 0; i < value.length; i++) c = CRC_T[(c ^ value[i]) & 255] ^ (c >>> 8); } return (c ^ 0xFFFFFFFF) >>> 0; }
+async function makeZip(files) {   // files: [{name, blob}]
+  const parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const nameB = enc.encode(f.name), crc = await crc32Blob(f.blob), size = f.blob.size;
+    const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, nameB.length, true);
+    parts.push(lh.buffer, nameB, f.blob);
+    const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, nameB.length, true); ch.setUint32(42, off, true);
+    central.push(ch.buffer, nameB); off += 30 + nameB.length + size;
+  }
+  const cdSize = central.reduce((s, b) => s + (b.byteLength || b.length), 0);
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+}
+async function readZip(file) {
+  const size = file.size, tail = new Uint8Array(await file.slice(Math.max(0, size - 70000), size).arrayBuffer()), tdv = new DataView(tail.buffer);
+  let e = tail.length - 22; while (e >= 0 && tdv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('백업(zip) 파일이 아닙니다');
+  const n = tdv.getUint16(e + 10, true), cdSize = tdv.getUint32(e + 12, true), cdOff = tdv.getUint32(e + 16, true);
+  const cd = new Uint8Array(await file.slice(cdOff, cdOff + cdSize).arrayBuffer()), dv = new DataView(cd.buffer); const files = {}; let p = 0;
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    files[dec.decode(cd.subarray(p + 46, p + 46 + nl))] = { method, csz, off }; p += 46 + nl + el + cl;
+  }
+  const blobOf = async name => {
+    const f = files[name]; if (!f) return null;
+    const lh = new DataView(await file.slice(f.off, f.off + 30).arrayBuffer()); const start = f.off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+    const raw = file.slice(start, start + f.csz);
+    if (f.method === 0) return raw;
+    return await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+  };
+  return { names: Object.keys(files), blob: blobOf, text: async name => { const b = await blobOf(name); return b ? await b.text() : null; } };
+}
+
+/* ---------------- CSV ---------------- */
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; } else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+async function readTextFile(file) { const buf = await file.arrayBuffer(); let t = new TextDecoder('utf-8').decode(buf); if (t.includes('\ufffd')) { try { t = new TextDecoder('euc-kr').decode(buf); } catch (e) { } } return t.replace(/^\ufeff/, ''); }
+const csvCell = v => { v = String(v === undefined || v === null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+
+/* ---------------- 연락처 : 구글 CSV 읽기 / 전화번호 기준 병합 ---------------- */
+function normPhone(p) {
+  let d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return '';
+  d = d.replace(/^\+/, ''); if (d.startsWith('0082')) d = d.slice(4); if (d.startsWith('82') && d.length >= 11) d = '0' + d.slice(2);
+  d = d.replace(/\D/g, ''); return d.length >= 6 ? d : '';
+}
+function newContact(o = {}) { return Object.assign({ id: uid(), name: '', phones: [], emails: [], org: '', title: '', memo: '', birthday: '', address: '', groups: [], created: Date.now(), updated: Date.now() }, o); }
+function contactsFromGoogleCSV(text) {
+  const rows = parseCSV(text).filter(r => r.some(x => String(x).trim())); if (rows.length < 2) return [];
+  const head = rows[0].map(h => String(h).trim()); const idx = re => head.map((h, i) => re.test(h) ? i : -1).filter(i => i >= 0);
+  const col = re => { const i = idx(re); return i.length ? i[0] : -1; };
+  const iName = col(/^(name|이름)$/i), iFirst = col(/^(first name|given name|이름\(?名?\)?|성명)$/i), iMid = col(/^(middle name|additional name)$/i), iLast = col(/^(last name|family name|성)$/i);
+  const iOrg = col(/^(organization name|organization 1 - name|company|회사|조직)$/i), iTitle = col(/^(organization title|organization 1 - title|job title|직함)$/i), iNote = col(/^(notes?|메모)$/i);
+  const iBday = col(/^(birthday|생일)$/i), iLabels = col(/^(labels|group membership|그룹|라벨)$/i), iAddr = col(/(address 1 - formatted|home address|주소)/i);
+  const phoneCols = idx(/(phone \d+ - value|mobile phone|home phone|business phone|primary phone|other phone|전화|휴대)/i).filter(i => !/label|type/i.test(head[i]));
+  const mailCols = idx(/(e-?mail \d+ - value|e-?mail address|e-?mail 2 address|이메일)/i).filter(i => !/label|type/i.test(head[i]));
+  const out = [];
+  for (const r of rows.slice(1)) {
+    const g = i => i >= 0 ? String(r[i] || '').trim() : '';
+    let name = g(iName);
+    if (!name) { const f = g(iFirst), m = g(iMid), l = g(iLast); name = /[\uac00-\ud7a3]/.test(f + m + l) ? (l + f + m) : [f, m, l].filter(Boolean).join(' '); }   // 한글 이름은 '성+이름'(붙여서), 영문은 '이름 성'
+    const phones = [], emails = [], seenP = new Set(), seenE = new Set();
+    for (const i of phoneCols) for (const v of g(i).split(/\s*:::\s*/)) { const n = normPhone(v); if (v && !seenP.has(n || v)) { seenP.add(n || v); phones.push({ v: v.trim(), label: '' }); } }
+    for (const i of mailCols) for (const v of g(i).split(/\s*:::\s*/)) { if (v && !seenE.has(v.toLowerCase())) { seenE.add(v.toLowerCase()); emails.push({ v: v.trim(), label: '' }); } }
+    if (!name && !phones.length && !emails.length) continue;
+    out.push(newContact({ name, phones, emails, org: g(iOrg), title: g(iTitle), memo: g(iNote), birthday: g(iBday), address: g(iAddr), groups: g(iLabels) ? g(iLabels).split(/\s*:::\s*/).map(s => s.replace(/^\*\s*/, '')).filter(Boolean) : [] }));
+  }
+  return out;
+}
+const contactPhones = c => new Set(c.phones.map(p => normPhone(p.v)).filter(Boolean));
+function mergeInto(a, b) {          // b 의 내용을 a 에 채워 넣기 (a 우선)
+  if (!a.name && b.name) a.name = b.name;
+  for (const k of ['org', 'title', 'birthday', 'address']) if (!a[k] && b[k]) a[k] = b[k];
+  if (b.memo && !String(a.memo || '').includes(b.memo)) a.memo = a.memo ? a.memo + '\n' + b.memo : b.memo;
+  const pn = new Set(a.phones.map(p => normPhone(p.v) || p.v)); for (const p of b.phones) { const k = normPhone(p.v) || p.v; if (!pn.has(k)) { a.phones.push(p); pn.add(k); } }
+  const en = new Set(a.emails.map(e => e.v.toLowerCase())); for (const e of b.emails) if (!en.has(e.v.toLowerCase())) { a.emails.push(e); en.add(e.v.toLowerCase()); }
+  a.groups = Array.from(new Set([...(a.groups || []), ...(b.groups || [])])); a.updated = Date.now();
+}
+function addContactsMerged(list, incoming, mode = 'merge') {   // mode: merge(전화번호 기준 병합) | add(모두 추가) | skip(겹치면 건너뜀)
+  let added = 0, merged = 0, skipped = 0; const byPhone = new Map();
+  for (const c of list) for (const p of contactPhones(c)) byPhone.set(p, c);
+  for (const inc of incoming) {
+    let hit = null;
+    for (const p of contactPhones(inc)) if (byPhone.has(p)) { hit = byPhone.get(p); break; }
+    if (!hit && !contactPhones(inc).size && inc.name) hit = list.find(c => c.name === inc.name && !contactPhones(c).size && (inc.emails.length === 0 || c.emails.some(e => inc.emails.some(x => x.v.toLowerCase() === e.v.toLowerCase()))));
+    if (hit && mode === 'merge') { mergeInto(hit, inc); for (const p of contactPhones(hit)) byPhone.set(p, hit); merged++; }
+    else if (hit && mode === 'skip') skipped++;
+    else { list.push(inc); for (const p of contactPhones(inc)) byPhone.set(p, inc); added++; }
+  }
+  return { added, merged, skipped };
+}
+function findDuplicateGroups(list) {
+  const parent = list.map((_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i])), uni = (a, b) => { parent[find(a)] = find(b); };
+  const seen = new Map(); list.forEach((c, i) => { for (const p of contactPhones(c)) { if (seen.has(p)) uni(i, seen.get(p)); else seen.set(p, i); } });
+  const groups = {}; list.forEach((c, i) => { (groups[find(i)] = groups[find(i)] || []).push(i); });
+  return Object.values(groups).filter(g => g.length > 1);
+}
+function mergeDuplicates(list) {
+  const groups = findDuplicateGroups(list); const kill = new Set();
+  for (const g of groups) { const keep = list[g[0]]; for (const i of g.slice(1)) { mergeInto(keep, list[i]); kill.add(i); } }
+  const rest = list.filter((_, i) => !kill.has(i)); list.length = 0; rest.forEach(c => list.push(c)); return { groups: groups.length, removed: kill.size };
+}
+function contactsToCSV(list) {
+  const head = ['Name', 'Phone 1 - Value', 'Phone 2 - Value', 'Phone 3 - Value', 'E-mail 1 - Value', 'E-mail 2 - Value', 'Organization Name', 'Organization Title', 'Birthday', 'Address 1 - Formatted', 'Notes', 'Labels'];
+  const rows = list.map(c => [c.name, ...[0, 1, 2].map(i => c.phones[i] ? c.phones[i].v : ''), ...[0, 1].map(i => c.emails[i] ? c.emails[i].v : ''), c.org, c.title, c.birthday, c.address, c.memo, (c.groups || []).join(' ::: ')]);
+  return '\ufeff' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+}
+
+/* ---------------- 백업 만들기 / 추가 방식 업로드 ---------------- */
+async function buildBackup(opts = {}) {
+  const files = []; const dbCopy = { v: 1, appVersion: APP_VERSION, exported: new Date().toISOString(), entries: DB.entries, days: DB.days, images: DB.images, contacts: DB.contacts, vault: DB.vault };
+  files.push({ name: 'diary.json', blob: new Blob([JSON.stringify(dbCopy)], { type: 'application/json' }) });
+  let n = 0; for (const im of DB.images) { try { const b = await Host.getImage(im.id); if (b) { files.push({ name: 'images/' + im.id, blob: b }); n++; } } catch (e) { } if (opts.onProgress) opts.onProgress(n, DB.images.length); }
+  return { blob: await makeZip(files), images: n };
+}
+async function importBackup(file, askVaultPw) {   // 추가 방식: 이미 있는 것은 건드리지 않고 없는 것만 더함
+  const z = await readZip(file); const txt = await z.text('diary.json'); if (!txt) throw new Error('다이어리 백업 파일이 아닙니다 (diary.json 없음)');
+  const src = JSON.parse(txt); const res = { entries: 0, images: 0, contacts: { added: 0, merged: 0 }, days: 0, vault: 0 };
+  const haveE = new Set(DB.entries.map(e => e.id)); for (const e of src.entries || []) if (!haveE.has(e.id)) { DB.entries.push(e); haveE.add(e.id); res.entries++; }
+  for (const [d, v] of Object.entries(src.days || {})) { const cur = DB.days[d]; if (!cur) { DB.days[d] = v; res.days++; } else { if (v.note && !String(cur.note || '').includes(v.note)) { cur.note = cur.note ? cur.note + '\n' + v.note : v.note; res.days++; } if (!cur.mark && v.mark) cur.mark = v.mark; } }
+  const haveI = new Set(DB.images.map(i => i.id));
+  for (const im of src.images || []) { if (haveI.has(im.id)) continue; const b = await z.blob('images/' + im.id); if (!b) continue; const typed = new Blob([await b.arrayBuffer()], { type: b.type || im.mime || guessMime(im.name) }); await Host.putImage(im.id, typed); DB.images.push(im); haveI.add(im.id); res.images++; }
+  const r = addContactsMerged(DB.contacts, (src.contacts || []).map(c => Object.assign(newContact(), c)), 'merge'); res.contacts = { added: r.added, merged: r.merged };
+  if (src.vault && askVaultPw) res.vault = await askVaultPw(src.vault);
+  scheduleSave(); await flushSave(); return res;
+}
+
+/* ===================== 화면 : 대화상자 / 로그인 / 일·주·월 / 사진 / 펜글씨 ===================== */
+const UIS = { user: false, view: 'day', date: todayS(), vaultPw: null, vaultItems: null, vaultAt: 0, fails: 0 };
+let toastT;
+function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = '', 2800); }
+function dlg(html, buttons, opts = {}) {
+  return new Promise(res => {
+    const m = $('#modal'); m.innerHTML = `<div class="mbox ${opts.cls || ''}"><div class="mbody">${html}</div><div class="mbtn">${buttons.map((b, i) => `<button class="btn ${b.cls || ''}" data-i="${i}">${b.t}</button>`).join('')}</div></div>`; m.className = 'show';
+    const done = v => { m.className = ''; m.innerHTML = ''; res(v); };
+    $$('button[data-i]', m).forEach(b => b.onclick = () => { const x = buttons[+b.dataset.i]; done(typeof x.v === 'function' ? x.v(m) : x.v); });
+    const f = $('input,textarea,select', m); if (f && !opts.nofocus) f.focus();
+    m.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && opts.enter !== undefined) { e.preventDefault(); const x = buttons[opts.enter]; done(typeof x.v === 'function' ? x.v(m) : x.v); } if (e.key === 'Escape' && !opts.noesc) done(opts.esc === undefined ? null : opts.esc); };
+  });
+}
+const alertBox = msg => dlg(`<div class="mtxt">${esc(msg).replace(/\n/g, '<br>')}</div>`, [{ t: '확인', v: true, cls: 'primary' }], { enter: 0 });
+const confirmBox = (msg, yes = '확인') => dlg(`<div class="mtxt">${esc(msg).replace(/\n/g, '<br>')}</div>`, [{ t: '취소', v: false }, { t: yes, v: true, cls: 'primary' }], { esc: false });
+const askPw = (msg, ph = '비밀번호') => dlg(`<div class="mtxt">${esc(msg)}</div><input type="password" id="dpw" class="in" placeholder="${esc(ph)}" autocomplete="off" style="width:100%;margin-top:8px">`, [{ t: '취소', v: null }, { t: '확인', v: m => $('#dpw', m).value, cls: 'primary' }], { enter: 1 });
+function pickFiles(accept, multiple = true) { return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; if (accept) i.accept = accept; i.multiple = multiple; i.onchange = () => res(Array.from(i.files)); i.click(); }); }
+const IMG_ACCEPT = 'image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp,.heic,.heif,.avif', ZIP_ACCEPT = '.zip,application/zip,application/x-zip-compressed,application/octet-stream', CSV_ACCEPT = '.csv,text/csv,text/comma-separated-values,application/vnd.ms-excel,text/plain';
+function bindFileInput(inp, onFiles) { inp.onchange = () => { const f = Array.from(inp.files || []); inp.value = ''; if (f.length) onFiles(f); }; }
+function bindDrop(el, onFiles) {
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); const f = Array.from(e.dataTransfer.files || []); if (f.length) onFiles(f); });
+}
+async function saveBlob(name, blob) {
+  const C = window.Capacitor;
+  if (C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share) {   // 안드로이드 앱: 파일로 저장 후 공유(저장 위치 선택)
+    const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+    const w = await C.Plugins.Filesystem.writeFile({ path: name, data, directory: 'CACHE' });
+    await C.Plugins.Share.share({ title: name, url: w.uri, dialogTitle: '백업 파일 저장/보내기' }); return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function applySkin() { SKINS.forEach(([k]) => document.body.classList.remove('skin-' + k)); document.body.classList.add('skin-' + (SKINS.some(s => s[0] === DB.settings.skin) ? DB.settings.skin : 'cream')); }
+
+/* ---------------- 로그인 / 계정 ---------------- */
+const QUESTIONS = ['어릴 때 살던 동네 이름은?', '가장 좋아하는 음식은?', '첫 반려동물(또는 인형) 이름은?', '졸업한 초등학교 이름은?', '가장 기억에 남는 여행지는?'];
+function newRecoveryCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = crypto.getRandomValues(new Uint8Array(16)); return [0, 4, 8, 12].map(i => Array.from(r.slice(i, i + 4)).map(x => a[x % a.length]).join('')).join('-'); }
+function authShell(inner) { $('#app').innerHTML = `<div class="cover"><div class="coverbox"><div class="logo">📔</div><h1>나의 다이어리</h1><div class="ver">버전 ${APP_VERSION}</div>${inner}</div></div>`; }
+function renderAuth(mode) {
+  UIS.user = false; UIS.vaultPw = null; UIS.vaultItems = null; document.body.classList.remove('inapp');
+  mode = mode || (DB.account ? 'login' : 'setup');
+  if (mode === 'setup') {
+    authShell(`<p class="sub">처음 사용하시네요. 계정을 만들어 주세요.</p><label>아이디</label><input class="in" id="su_id" autocomplete="off"><label>비밀번호 (4자 이상)</label><input class="in" type="password" id="su_pw"><label>비밀번호 확인</label><input class="in" type="password" id="su_pw2">
+      <label>비밀번호 찾기용 질문</label><select class="in" id="su_q">${QUESTIONS.map(q => `<option>${q}</option>`).join('')}</select><label>질문의 답</label><input class="in" id="su_a" autocomplete="off"><button class="btn primary wide" id="su_ok">계정 만들기</button>`);
+    $('#su_ok').onclick = async () => {
+      const id = $('#su_id').value.trim(), pw = $('#su_pw').value, pw2 = $('#su_pw2').value, q = $('#su_q').value, a = $('#su_a').value;
+      if (!id) return toast('아이디를 입력하세요', true); if (pw.length < 4) return toast('비밀번호는 4자 이상이어야 합니다', true); if (pw !== pw2) return toast('비밀번호 확인이 다릅니다', true); if (!normAns(a)) return toast('질문의 답을 입력하세요', true);
+      const code = newRecoveryCode();
+      DB.account = { id, pw: await makeHash(pw), q, a: await makeHash(normAns(a)), rc: await makeHash(code.replace(/-/g, '')) }; await flushSave();
+      await dlg(`<h3 style="margin:0 0 8px">복구 코드를 보관하세요</h3><div class="mtxt">비밀번호를 잊었을 때 쓸 수 있는 <b>복구 코드</b>입니다. 지금 한 번만 보여 드립니다. 종이에 적어 두세요.</div><div class="code">${code}</div><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');toast('복사했습니다')">복사</button>`, [{ t: '적어 두었습니다', v: true, cls: 'primary' }], { noesc: true });
+      UIS.user = true; startApp();
+    };
+  } else if (mode === 'login') {
+    authShell(`<p class="sub">로그인</p><label>아이디</label><input class="in" id="li_id" autocomplete="username"><label>비밀번호</label><input class="in" type="password" id="li_pw" autocomplete="current-password"><button class="btn primary wide" id="li_ok">로그인</button>
+      <div class="links"><a href="#" id="l_id">아이디 찾기</a><a href="#" id="l_pw">비밀번호 찾기</a><a href="#" id="l_rs">초기화</a></div>`);
+    const go = async () => {
+      await new Promise(r => setTimeout(r, Math.min(UIS.fails, 5) * 700));
+      if ($('#li_id').value.trim() === DB.account.id && await checkHash($('#li_pw').value, DB.account.pw)) { UIS.fails = 0; UIS.user = true; startApp(); }
+      else { UIS.fails++; toast('아이디 또는 비밀번호가 맞지 않습니다', true); }
+    };
+    $('#li_ok').onclick = go; $('#li_pw').onkeydown = $('#li_id').onkeydown = e => { if (e.key === 'Enter') go(); };
+    $('#l_id').onclick = e => { e.preventDefault(); renderAuth('findid'); }; $('#l_pw').onclick = e => { e.preventDefault(); renderAuth('findpw'); }; $('#l_rs').onclick = e => { e.preventDefault(); renderAuth('reset'); };
+    $('#li_id').focus();
+  } else if (mode === 'findid') {
+    authShell(`<p class="sub">아이디 찾기</p><div class="mtxt">${esc(DB.account.q)}</div><input class="in" id="f_a" autocomplete="off" placeholder="질문의 답"><button class="btn primary wide" id="f_ok">아이디 보기</button><div class="links"><a href="#" id="back">← 로그인으로</a></div>`);
+    $('#back').onclick = e => { e.preventDefault(); renderAuth('login'); };
+    $('#f_ok').onclick = async () => { if (await checkHash(normAns($('#f_a').value), DB.account.a)) await alertBox('아이디는 "' + DB.account.id + '" 입니다.'); else toast('답이 맞지 않습니다', true); };
+  } else if (mode === 'findpw') {
+    authShell(`<p class="sub">비밀번호 다시 정하기</p><label>아이디</label><input class="in" id="p_id" autocomplete="off"><label><input type="radio" name="pm" value="a" checked> 질문의 답으로: ${esc(DB.account.q)}</label><input class="in" id="p_a" autocomplete="off"><label><input type="radio" name="pm" value="c"> 복구 코드로</label><input class="in" id="p_c" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <label>새 비밀번호 (4자 이상)</label><input class="in" type="password" id="p_n"><label>새 비밀번호 확인</label><input class="in" type="password" id="p_n2"><button class="btn primary wide" id="p_ok">비밀번호 바꾸기</button><div class="links"><a href="#" id="back">← 로그인으로</a></div>`);
+    $('#back').onclick = e => { e.preventDefault(); renderAuth('login'); };
+    $('#p_ok').onclick = async () => {
+      const how = document.querySelector('input[name=pm]:checked').value; const n = $('#p_n').value;
+      if ($('#p_id').value.trim() !== DB.account.id) return toast('아이디가 맞지 않습니다', true);
+      const ok = how === 'a' ? await checkHash(normAns($('#p_a').value), DB.account.a) : await checkHash($('#p_c').value.replace(/[-\s]/g, '').toUpperCase(), DB.account.rc);
+      if (!ok) return toast(how === 'a' ? '질문의 답이 맞지 않습니다' : '복구 코드가 맞지 않습니다', true);
+      if (n.length < 4) return toast('새 비밀번호는 4자 이상이어야 합니다', true); if (n !== $('#p_n2').value) return toast('새 비밀번호 확인이 다릅니다', true);
+      DB.account.pw = await makeHash(n); await flushSave(); await alertBox('비밀번호를 바꾸었습니다. 새 비밀번호로 로그인하세요.'); renderAuth('login');
+    };
+  } else if (mode === 'reset') {
+    authShell(`<p class="sub">초기화</p><div class="warnbox">비밀번호를 찾을 수 없을 때 <b>모든 일기·사진·주소록·웹사이트 정보와 계정을 삭제</b>하고 처음 상태로 되돌립니다. 되돌릴 수 없습니다. (백업 파일이 있으면 초기화 뒤에 다시 불러올 수 있습니다)</div><label>확인을 위해 <b>초기화</b> 라고 입력하세요</label><input class="in" id="r_t" autocomplete="off"><button class="btn danger wide" id="r_ok">모두 삭제하고 초기화</button><div class="links"><a href="#" id="back">← 로그인으로</a></div>`);
+    $('#back').onclick = e => { e.preventDefault(); renderAuth('login'); };
+    $('#r_ok').onclick = async () => { if ($('#r_t').value.trim() !== '초기화') return toast("'초기화' 를 정확히 입력하세요", true); await Host.wipe(); DB = defaultDB(); applySkin(); await flushSave(); toast('초기화했습니다'); renderAuth('setup'); };
+  }
+}
+
+/* ---------------- 앱 틀 (표지·인덱스 탭·쪽 넘김) ---------------- */
+const TABS = [['day', '일'], ['week', '주'], ['month', '월'], ['contacts', '주소록'], ['vault', '웹사이트'], ['settings', '설정']];
+function startApp() {
+  document.body.classList.add('inapp'); applySkin();
+  $('#app').innerHTML = `<div class="book"><div class="rings"></div><div id="mtabs" class="mtabs"></div>
+    <header class="top"><div class="brand">📔 나의 다이어리 <small class="verb">v${APP_VERSION}</small></div><div class="navc"><button class="btn s" id="prev" title="이전">◀</button><button class="titlebtn" id="ptitle"></button><button class="btn s" id="next" title="다음">▶</button><button class="btn s" id="today">오늘</button><input type="date" id="jump" class="in sm"></div>
+    <div class="acts"><span id="savestate" class="dim"></span><button class="btn s" id="logout">로그아웃</button><button class="btn s danger" id="quit">종료</button></div></header>
+    <div class="paperwrap"><div class="paper" id="paper"></div></div><nav class="stabs" id="stabs">${TABS.map(([k, t]) => `<button data-v="${k}" class="stab t-${k}">${t}</button>`).join('')}</nav></div>`;
+  $$('#stabs button').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#today').onclick = () => { const d = todayS(); setDate(d, d > UIS.date ? 1 : -1); };
+  $('#jump').onchange = e => { if (e.target.value) setDate(e.target.value, e.target.value > UIS.date ? 1 : -1); };
+  $('#ptitle').onclick = () => { try { $('#jump').showPicker(); } catch (er) { $('#jump').focus(); } };
+  $('#logout').onclick = async () => { await flushSave(); UIS.vaultPw = null; UIS.vaultItems = null; renderAuth('login'); };
+  $('#quit').onclick = quitApp;
+  UIS.view = 'day'; UIS.date = todayS(); render(0);
+}
+async function quitApp() {
+  if (!await confirmBox('다이어리를 종료할까요?\n(저장되지 않은 내용은 자동 저장됩니다)', '종료')) return; await flushSave();
+  if (Host.mode === 'server') { try { await Host.api('/api/quit', { method: 'POST' }); } catch (e) { } document.body.innerHTML = '<div class="bye">📔<h2>다이어리를 종료했습니다</h2><p>이 창을 닫아도 됩니다.</p></div>'; try { window.close(); } catch (e) { } return; }
+  const C = window.Capacitor; if (C && C.Plugins && C.Plugins.App && C.Plugins.App.exitApp) { C.Plugins.App.exitApp(); return; }
+  document.body.innerHTML = '<div class="bye">📔<h2>다이어리를 종료했습니다</h2><p>이 탭/창을 닫으세요.</p></div>'; try { window.close(); } catch (e) { }
+}
+function weekStartOf(d) { const ws = DB.settings.weekStart; return addD(d, -((dowOf(d) - ws + 7) % 7)); }
+function monthShift(d, n) { const x = toD(d); x.setDate(1); x.setMonth(x.getMonth() + n); return fD(x); }
+function step(n) { const v = UIS.view; if (v === 'day') setDate(addD(UIS.date, n), n); else if (v === 'week') setDate(addD(UIS.date, 7 * n), n); else if (v === 'month') { const t = toD(UIS.date); const m = monthShift(UIS.date, n); const last = new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate(); setDate(m.slice(0, 8) + pad(Math.min(t.getDate(), last)), n); } }
+function setDate(d, dir) { flip(dir, () => { UIS.date = d; render(); }); }
+function go(view) { if (view === UIS.view) return; const order = TABS.map(t => t[0]); const dir = order.indexOf(view) > order.indexOf(UIS.view) ? 1 : -1; if (UIS.view === 'vault') lockVault(); flip(dir, () => { UIS.view = view; render(); }); }
+function flip(dir, fn) {
+  const paper = $('#paper'); if (!dir || !paper || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+  const g = paper.cloneNode(true); g.removeAttribute('id'); $$('[id]', g).forEach(e => e.removeAttribute('id')); g.className = 'paper ghost ' + (dir > 0 ? 'fwd' : 'back'); paper.parentNode.appendChild(g);
+  fn(); g.addEventListener('animationend', () => g.remove(), { once: true }); setTimeout(() => g.remove(), 1200);
+}
+function render() {
+  const v = UIS.view; $$('#stabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  const dated = ['day', 'week', 'month'].includes(v); $('#mtabs').style.display = dated ? 'flex' : 'none'; $$('.navc button, .navc input').forEach(e => e.style.visibility = dated ? 'visible' : 'hidden');
+  const t = toD(UIS.date);
+  if (v === 'day') $('#ptitle').textContent = `${t.getFullYear()}.${pad(t.getMonth() + 1)}.${pad(t.getDate())} (${DOW[t.getDay()]})`;
+  else if (v === 'week') { const s = weekStartOf(UIS.date), e = addD(s, 6); $('#ptitle').textContent = `${s.slice(5).replace('-', '/')} ~ ${e.slice(5).replace('-', '/')}`; }
+  else if (v === 'month') $('#ptitle').textContent = `${t.getFullYear()}년 ${t.getMonth() + 1}월`;
+  else $('#ptitle').textContent = (TABS.find(x => x[0] === v) || [0, ''])[1];
+  $('#jump').value = UIS.date;
+  $('#mtabs').innerHTML = `<span class="yr"><button class="btn s" data-y="-1">◀</button> ${t.getFullYear()} <button class="btn s" data-y="1">▶</button></span>` + Array.from({ length: 12 }, (_, i) => `<button data-m="${i + 1}" class="mt ${i === t.getMonth() ? 'on' : ''}">${i + 1}월</button>`).join('');
+  $$('#mtabs [data-m]').forEach(b => b.onclick = () => { const m = +b.dataset.m; const cur = t.getMonth() + 1; const target = `${t.getFullYear()}-${pad(m)}-01`; if (m !== cur) setDate(v === 'month' ? target : `${t.getFullYear()}-${pad(m)}-${pad(Math.min(t.getDate(), new Date(t.getFullYear(), m, 0).getDate()))}`, m > cur ? 1 : -1); });
+  $$('#mtabs [data-y]').forEach(b => b.onclick = () => setDate(monthShift(UIS.date, 12 * +b.dataset.y), +b.dataset.y));
+  const P = $('#paper'); P.className = 'paper v-' + v; ({ day: viewDay, week: viewWeek, month: viewMonth, contacts: viewContacts, vault: viewVault, settings: viewSettings })[v](P); hydrateImages(P);
+}
+async function hydrateImages(root = document) { for (const im of $$('img[data-img]', root)) { const u = await Host.imgURL(im.dataset.img); if (u) im.src = u; } }
+
+/* ---------------- 툴팁 (아이콘에 마우스를 올리면 내용 보기) ---------------- */
+function showTip(el, x, y) { const t = $('#tip'); t.innerHTML = el.dataset.tip; t.style.display = 'block'; const r = t.getBoundingClientRect(); t.style.left = Math.min(x + 14, innerWidth - r.width - 8) + 'px'; t.style.top = Math.min(y + 16, innerHeight - r.height - 8) + 'px'; }
+document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); });
+document.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el && $('#tip').style.display === 'block') showTip(el, e.clientX, e.clientY); });
+document.addEventListener('mouseout', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) $('#tip').style.display = 'none'; });
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-tip]'); const tip = $('#tip'); if (el && e.pointerType !== 'mouse' && matchMedia('(hover: none)').matches) { if (tip.style.display === 'block' && tip.dataset.for === el.dataset.tip) tip.style.display = 'none'; else { tip.dataset.for = el.dataset.tip; showTip(el, e.clientX, e.clientY); } e.stopPropagation(); } else if (!el) tip.style.display = 'none'; }, true);
+const hhmm = h => pad(h) + ':00';
+const entryTip = e => `<b>${esc(e.date.slice(5).replace('-', '/'))}${e.hour !== null && e.hour !== undefined ? ' ' + hhmm(e.hour) : ''}</b> ${MARKS[e.mark] || ''}<div style="margin-top:4px;white-space:pre-wrap;max-width:260px">${esc(e.text || '(내용 없음)')}</div>${(e.ink || []).length ? '<div class="dim">✎ 펜글씨 ' + e.ink.length + '</div>' : ''}`;
+function dayEntries(d) { return DB.entries.filter(e => e.date === d).sort((a, b) => ((a.hour === null ? -1 : a.hour) - (b.hour === null ? -1 : b.hour)) || (a.created - b.created)); }
+function dayTip(d) { const es = dayEntries(d).filter(e => e.text || e.mark); const dd = DB.days[d] || {}; const t = toD(d); if (!es.length && !dd.note) return ''; return `<b>${t.getMonth() + 1}월 ${t.getDate()}일 (${DOW[t.getDay()]})</b>${es.slice(0, 8).map(e => `<div style="margin-top:3px">${e.hour !== null && e.hour !== undefined ? hhmm(e.hour) + ' ' : ''}${MARKS[e.mark] || '·'} ${esc((e.text || '').slice(0, 80))}</div>`).join('')}${dd.note ? `<div style="margin-top:6px;white-space:pre-wrap" class="dim">${esc(dd.note.slice(0, 160))}</div>` : ''}`; }
+
+/* ---------------- 일별 ---------------- */
+let _markPop = null;
+function markPicker(anchor, cur, onPick) {
+  if (_markPop) _markPop.remove(); const p = document.createElement('div'); p.className = 'markpop'; _markPop = p;
+  p.innerHTML = '<div class="mgrid">' + MARK_LIST.map(([k, v, n]) => `<button data-k="${k}" title="${n}" class="${k === cur ? 'on' : ''}">${v}</button>`).join('') + '</div><button data-k="" class="none">표시 없애기</button>';
+  document.body.appendChild(p); const r = anchor.getBoundingClientRect(); const pw = Math.min(300, innerWidth - 16); p.style.left = Math.max(8, Math.min(r.left, innerWidth - pw - 8)) + 'px'; p.style.top = Math.min(r.bottom + 4, Math.max(8, innerHeight - p.offsetHeight - 8)) + 'px';
+  p.onclick = e => { const b = e.target.closest('button'); if (!b) return; onPick(b.dataset.k); p.remove(); _markPop = null; };
+  setTimeout(() => document.addEventListener('click', function h(ev) { if (!p.contains(ev.target)) { p.remove(); _markPop = null; } document.removeEventListener('click', h); }, { once: false }), 0);
+}
+const entryHTML = e => `<div class="ent" data-id="${e.id || ''}" data-hour="${e.hour === null || e.hour === undefined ? '' : e.hour}"><button class="mk ${e.mark ? 'has' : ''}" title="중요 표시">${e.mark ? MARKS[e.mark] : '☆'}</button><textarea class="etx" rows="1" placeholder="기록…" data-ph>${esc(e.text || '')}</textarea><button class="pen" title="펜글씨로 쓰기">✎</button><button class="del" title="삭제">✕</button>${(e.ink || []).length ? `<div class="inks">${e.ink.map(i => `<img data-img="${i}" class="ink" title="눌러서 크게 보기 / 이어 쓰기" alt="펜글씨">`).join('')}</div>` : ''}</div>`;
+function viewDay(P) {
+  const d = UIS.date, s = DB.settings, dd = DB.days[d] || {}; const hrs = []; for (let h = s.dayStart; h <= s.dayEnd; h++) hrs.push(h);
+  const es = dayEntries(d); const byH = h => es.filter(e => e.hour === h); const free = es.filter(e => e.hour === null || e.hour === undefined || e.hour < s.dayStart || e.hour > s.dayEnd);
+  const photos = DB.images.filter(i => i.date === d && i.kind === 'photo'), dayInk = DB.images.filter(i => i.date === d && i.kind === 'pen' && !i.entryId);
+  P.innerHTML = `<div class="daygrid"><section class="hours"><div class="sechd">시간별 기록 <span class="dim">(${hhmm(s.dayStart)} ~ ${hhmm(s.dayEnd)} · 설정에서 바꿀 수 있어요)</span></div>
+    ${hrs.map(h => { const list = byH(h); return `<div class="hr" data-h="${h}"><div class="hl">${hhmm(h)}</div><div class="hc">${(list.length ? list : [{ hour: h }]).map(entryHTML).join('')}<button class="addent" title="이 시간에 칸 추가">＋</button></div></div>`; }).join('')}
+    ${free.length ? `<div class="hr"><div class="hl">기타</div><div class="hc">${free.map(entryHTML).join('')}</div></div>` : ''}</section>
+    <aside class="side"><div class="box"><div class="sechd">오늘의 한 줄 · 메모 <button class="mk dmk ${dd.mark ? 'has' : ''}" title="하루 중요 표시">${dd.mark ? MARKS[dd.mark] : '☆'}</button></div><textarea id="daynote" class="in notes" placeholder="하루를 한 줄로…">${esc(dd.note || '')}</textarea></div>
+    <div class="box"><div class="sechd">사진 <span class="dim">${photos.length}장</span></div><label class="drop" id="photodrop" for="pinp">📷 사진을 끌어다 놓거나 <b>눌러서 선택</b> (여러 장 가능)</label><input type="file" id="pinp" accept="${IMG_ACCEPT}" multiple hidden><div class="gallery">${photos.map(i => `<div class="th"><img data-img="${i.id}" data-view="${i.id}" alt="${esc(i.name)}" onerror="this.style.opacity=.25"></div>`).join('')}</div></div>
+    <div class="box"><div class="sechd">펜글씨 <button class="btn s" id="daypen">✎ 쓰기</button></div><div class="gallery">${dayInk.map(i => `<div class="th ink"><img data-img="${i.id}" data-pen="${i.id}" alt="펜글씨"></div>`).join('') || '<div class="dim">펜·터치로 쓴 메모가 여기에 모입니다.</div>'}</div></div></aside></div>`;
+  const autosize = t => { t.style.height = 'auto'; t.style.height = Math.max(30, t.scrollHeight) + 'px'; }; $$('.etx', P).forEach(autosize);
+  const getEntry = row => { let id = row.dataset.id; if (id) return DB.entries.find(e => e.id === id); const h = row.dataset.hour === '' ? null : +row.dataset.hour; const e = { id: uid(), date: d, hour: h, text: '', mark: '', ink: [], created: Date.now(), updated: Date.now() }; DB.entries.push(e); row.dataset.id = e.id; return e; };
+  P.addEventListener('input', e => { if (e.target.classList.contains('etx')) autosize(e.target); });
+  P.addEventListener('focusout', e => { const t = e.target; if (t.classList.contains('etx')) { const row = t.closest('.ent'); if (!row.dataset.id && !t.value.trim()) return; const en = getEntry(row); if (en.text !== t.value) { en.text = t.value; en.updated = Date.now(); scheduleSave(); } } else if (t.id === 'daynote') { const x = DB.days[d] = DB.days[d] || {}; if ((x.note || '') !== t.value) { x.note = t.value; scheduleSave(); } } });
+  P.addEventListener('click', async e => {
+    const row = e.target.closest('.ent');
+    if (e.target.closest('.dmk')) { markPicker(e.target.closest('.dmk'), dd.mark, k => { (DB.days[d] = DB.days[d] || {}).mark = k; scheduleSave(); render(); }); return; }
+    if (e.target.classList.contains('mk') && row) { const en = getEntry(row); markPicker(e.target, en.mark, k => { en.mark = k; en.updated = Date.now(); scheduleSave(); render(); }); return; }
+    if (e.target.classList.contains('del') && row) { if (!row.dataset.id) { row.querySelector('.etx').value = ''; return; } const en = DB.entries.find(x => x.id === row.dataset.id); if (en && (en.text || (en.ink || []).length) && !await confirmBox('이 기록을 삭제할까요?', '삭제')) return; for (const i of (en.ink || [])) await removeImage(i); DB.entries = DB.entries.filter(x => x.id !== row.dataset.id); scheduleSave(); render(); return; }
+    if (e.target.classList.contains('pen') && row) { const en = getEntry(row); const txt = row.querySelector('.etx').value; if (txt !== en.text) en.text = txt; openPen({ date: d, entry: en }); return; }
+    if (e.target.classList.contains('addent')) { const hc = e.target.closest('.hc'); const h = +e.target.closest('.hr').dataset.h; const ne = { id: uid(), date: d, hour: h, text: '', mark: '', ink: [], created: Date.now(), updated: Date.now() }; DB.entries.push(ne); scheduleSave(); render(); setTimeout(() => { const last = $$(`.hr[data-h="${h}"] .etx`, $('#paper')); if (last.length) last[last.length - 1].focus(); }, 0); return; }
+    if (e.target.dataset.view) { viewImage(d, e.target.dataset.view); return; }
+    if (e.target.dataset.pen) { openPen({ date: d, editId: e.target.dataset.pen }); return; }
+    if (e.target.classList.contains('ink') && row) { openPen({ date: d, editId: e.target.dataset.img, entry: DB.entries.find(x => x.id === row.dataset.id) }); return; }
+    if (e.target.id === 'daypen') { openPen({ date: d, entry: null }); return; }
+  });
+  bindDrop($('#photodrop', P), f => addPhotos(d, f, true)); bindFileInput($('#pinp', P), f => addPhotos(d, f, false));
+}
+async function addPhotos(d, files, strict) {
+  const imgs = strict ? files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|bmp|heic|heif|avif)$/i.test(f.name)) : files;      // 파일 선택창에서 고른 것은 그대로 받습니다
+  if (!imgs.length) return toast('이미지 파일이 아닙니다', true); let n = 0, bad = 0; toast(`사진 ${imgs.length}장을 넣는 중…`);
+  for (const f of imgs) {
+    try {
+      let blob = await materialize(f), name = f.name || ('사진' + Date.now() + '.jpg');
+      if (/heic|heif/i.test(blob.type) || /\.(heic|heif)$/i.test(name)) { try { const bm = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); const j = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.93)); if (j) { blob = j; name = name.replace(/\.[^.]+$/, '') + '.jpg'; } } catch (e) { } }
+      const id = uid(); await Host.putImage(id, blob); DB.images.push({ id, date: d, kind: 'photo', name, mime: blob.type, size: blob.size, created: Date.now() }); n++;
+    } catch (e) { bad++; }
+  }
+  scheduleSave(); await flushSave(); toast(bad ? `사진 ${n}장 저장, ${bad}장은 실패했습니다` : `사진 ${n}장을 넣었습니다`, !!bad); if (UIS.view === 'day' && UIS.date === d) render();
+}
+async function removeImage(id) { await Host.delImage(id); DB.images = DB.images.filter(i => i.id !== id); }
+function viewImage(d, id) {
+  const list = DB.images.filter(i => i.date === d && i.kind === 'photo'); let k = Math.max(0, list.findIndex(i => i.id === id));
+  const m = $('#modal'); const draw = async () => { const im = list[k]; const u = await Host.imgURL(im.id); m.innerHTML = `<div class="lightbox"><div class="lbtop"><span>${esc(im.name)} · ${fmtBytes(im.size || 0)} · ${k + 1}/${list.length}</span><span><button class="btn s" id="lb_del">삭제</button><button class="btn s" id="lb_x">닫기</button></span></div><div class="lbimg"><button class="lbn" id="lb_p">◀</button><img src="${u}" alt=""><button class="lbn" id="lb_n">▶</button></div></div>`; m.className = 'show dark';
+    $('#lb_x').onclick = () => { m.className = ''; m.innerHTML = ''; }; $('#lb_p').onclick = () => { k = (k + list.length - 1) % list.length; draw(); }; $('#lb_n').onclick = () => { k = (k + 1) % list.length; draw(); };
+    $('#lb_del').onclick = async () => { if (!await confirmBox('이 사진을 삭제할까요?', '삭제')) { draw(); return; } await removeImage(im.id); list.splice(k, 1); scheduleSave(); m.className = ''; m.innerHTML = ''; render(); }; };
+  draw();
+}
+
+/* ---------------- 펜글씨 (필압 · 캘리그라피) ---------------- */
+const PEN_TOOLS = [['ball', '볼펜', '일정한 굵기'], ['pressure', '필압펜', '꾹 누르면 굵고 살살 쓰면 가늘게'], ['calli', '캘리그라피', '납작한 펜촉 — 가로획은 가늘고 세로획은 굵게'], ['brush', '붓펜', '붓처럼 강약이 크고 끝이 뾰족하게'], ['marker', '형광펜', '반투명 굵은 펜'], ['eraser', '지우개', '지우기']];
+function penCfg() { return DB.settings.pen = Object.assign({ tool: 'pressure', color: '#222222', w: 4, sens: 60 }, DB.settings.pen || {}); }
+function penPath(s) {       // 점들 → 부드러운 곡선 위의 촘촘한 점 + 필압
+  const raw = []; for (const q of s.pts) { const l = raw[raw.length - 1]; if (!l || Math.hypot(q.x - l.x, q.y - l.y) >= 0.6) raw.push(q); }
+  if (!raw.length) return [];
+  if (raw.length === 1) return [{ x: raw[0].x, y: raw[0].y, p: raw[0].p || 0.5 }];
+  let pmin = 1, pmax = 0; raw.forEach(q => { pmin = Math.min(pmin, q.p); pmax = Math.max(pmax, q.p); });
+  const real = s.type === 'pen' && raw.length >= 3 && (pmax - pmin) > 0.03;            // 진짜 필압이 들어오는 펜
+  let pp = raw.map((q, i) => { if (real) return q.p; if (i === 0) return 0.55; const a = raw[i - 1], dt = Math.max(1, q.t - a.t), v = Math.hypot(q.x - a.x, q.y - a.y) / dt; return Math.max(0.2, Math.min(1, 1.15 - v * 0.5)); });   // 손가락·마우스: 천천히 쓰면 굵게
+  let sm = pp[0]; pp = pp.map(v => (sm = sm * 0.6 + v * 0.4));
+  const k = 0.4 + (s.sens / 100) * 1.6; pp = pp.map(v => Math.max(0.05, Math.min(1, 0.5 + (v - 0.5) * k)));
+  const P = raw.map((q, i) => ({ x: q.x, y: q.y, p: pp[i] })), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, p: (a.p + b.p) / 2 }); const out = [P[0]];
+  for (let i = 1; i < P.length - 1; i++) { const a = mid(P[i - 1], P[i]), c = P[i], b = mid(P[i], P[i + 1]); const d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(1, Math.ceil(d / 1.2)); for (let j = 1; j <= n; j++) { const t = j / n, u = 1 - t; out.push({ x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y, p: u * u * a.p + 2 * u * t * c.p + t * t * b.p }); } }
+  out.push(P[P.length - 1]); return out;
+}
+function penWidth(tool, base, p) { return tool === 'ball' ? base : tool === 'pressure' ? base * (0.3 + 1.5 * p) : tool === 'calli' ? base * (0.5 + 1.0 * p) : tool === 'brush' ? base * (0.12 + 2.0 * Math.pow(p, 1.2)) : tool === 'marker' ? base * 2.2 : tool === 'eraser' ? base * 2.5 : base; }
+function drawStroke(ctx, s) {
+  const dense = penPath(s), tool = s.tool, base = s.w; if (!dense.length) return;
+  let total = 0; const L = [0]; for (let i = 1; i < dense.length; i++) { total += Math.hypot(dense[i].x - dense[i - 1].x, dense[i].y - dense[i - 1].y); L.push(total); }
+  const taper = tool === 'pressure' || tool === 'calli' || tool === 'brush';
+  ctx.save(); ctx.fillStyle = tool === 'eraser' ? '#ffffff' : s.color; ctx.globalAlpha = tool === 'marker' ? 0.35 : 1; ctx.beginPath();
+  let lx = null, ly = null, lw = 0;
+  for (let i = 0; i < dense.length; i++) {
+    const q = dense[i]; let w = penWidth(tool, base, q.p);
+    if (taper) w *= Math.min(1, 0.3 + L[i] / (base * 1.6)) * Math.min(1, 0.2 + (total - L[i]) / (base * 2.2));     // 시작·끝을 자연스럽게 가늘게
+    w = Math.max(0.7, w); const r = w / 2;
+    if (lx === null || Math.hypot(q.x - lx, q.y - ly) >= Math.max(0.6, Math.min(r, lw / 2) * 0.35) || i === dense.length - 1) {
+      if (tool === 'calli') { const ang = -Math.PI / 4, ry = Math.max(0.6, r * 0.22); ctx.moveTo(q.x + Math.cos(ang) * r, q.y + Math.sin(ang) * r); ctx.ellipse(q.x, q.y, r, ry, ang, 0, Math.PI * 2); }
+      else { ctx.moveTo(q.x + r, q.y); ctx.arc(q.x, q.y, r, 0, Math.PI * 2); }
+      lx = q.x; ly = q.y; lw = w;
+    }
+  }
+  ctx.fill(); ctx.restore();
+}
+async function openPen({ date, entry, editId }) {
+  const m = $('#modal'); const W = Math.min(innerWidth - 24, 1000), H = Math.max(260, Math.min(innerHeight - 230, 600)); const cfg = penCfg();
+  const colors = ['#222222', '#c0392b', '#2563eb', '#16803c', '#a855f7', '#e08a00'];
+  m.innerHTML = `<div class="penbox"><div class="pentool"><span class="ptools">${PEN_TOOLS.map(([k, n, t]) => `<button class="btn s pt ${cfg.tool === k ? 'on' : ''}" data-t="${k}" title="${t}">${n}</button>`).join('')}</span><span class="pc">${colors.map(c => `<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')}<input type="color" id="pcol" value="${cfg.color}" title="색 고르기"></span></div>
+    <div class="pentool"><label class="pw">굵기 <input type="range" id="pwid" min="1" max="24" value="${cfg.w}"><b id="pwv">${cfg.w}</b></label><label class="pw">필압 감도 <input type="range" id="psens" min="0" max="100" value="${cfg.sens}"><b id="psv">${cfg.sens}</b></label><button class="btn s" id="pundo">↶ 되돌리기</button><button class="btn s" id="pclear">모두 지우기</button><span class="grow"></span><button class="btn" id="pcancel">취소</button><button class="btn primary" id="psave">저장</button></div>
+    <canvas id="pcv" style="width:${W}px;height:${H}px"></canvas><div class="dim" id="phint" style="padding:4px 2px"></div></div>`; m.className = 'show';
+  const cv = $('#pcv'), ctx = cv.getContext('2d'); const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height; const lctx = layer.getContext('2d');
+  let strokes = [], cur = null, base = null, raf = 0;
+  const hint = () => { $('#phint').textContent = (PEN_TOOLS.find(t => t[0] === cfg.tool) || [0, 0, ''])[2] + ' · S펜·태블릿 펜은 누르는 힘(필압)으로, 손가락·마우스는 쓰는 속도로 굵기가 달라집니다. [저장]을 누르면 바로 ' + (entry ? '이 기록에' : '오늘 펜글씨 모음에') + ' 저장됩니다.'; }; hint();
+  const show = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (cur) drawStroke(ctx, cur); };
+  const repaintLayer = () => { lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.fillStyle = '#fff'; lctx.fillRect(0, 0, W, H); if (base) lctx.drawImage(base, 0, 0, W, H); for (const s of strokes) drawStroke(lctx, s); show(); };
+  const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; show(); }); };
+  if (editId) { try { const b = await Host.getImage(editId); if (b) base = await createImageBitmap(b); } catch (e) { } }
+  repaintLayer();
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pointerType === 'mouse' ? 0.5 : (e.pressure > 0 ? e.pressure : 0.5), t: e.timeStamp }; };
+  cv.onpointerdown = e => { if (e.pointerType === 'mouse' && e.button !== 0) return; try { cv.setPointerCapture(e.pointerId); } catch (er) { } cur = { tool: cfg.tool, color: cfg.color, w: cfg.w, sens: cfg.sens, type: e.pointerType, pts: [pos(e)] }; sched(); e.preventDefault(); };
+  cv.onpointermove = e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.pts.push(pos(ev)); sched(); e.preventDefault(); };
+  cv.onpointerup = cv.onpointercancel = () => { if (!cur) return; strokes.push(cur); drawStroke(lctx, cur); cur = null; show(); };
+  cv.oncontextmenu = e => e.preventDefault(); cv.style.touchAction = 'none';
+  const sizeFor = t => ({ ball: 3, pressure: 4, calli: 8, brush: 10, marker: 14, eraser: 14 })[t];
+  $$('.pt', m).forEach(b => b.onclick = () => { cfg.tool = b.dataset.t; $$('.pt', m).forEach(x => x.classList.toggle('on', x === b)); cfg.w = sizeFor(cfg.tool); $('#pwid').value = cfg.w; $('#pwv').textContent = cfg.w; hint(); });
+  const back = () => { if (cfg.tool === 'eraser') $$('.pt', m).find(x => x.dataset.t === 'pressure').click(); };
+  $$('.sw', m).forEach(b => b.onclick = () => { cfg.color = b.dataset.c; $('#pcol').value = cfg.color; back(); });
+  $('#pcol').oninput = e => { cfg.color = e.target.value; back(); };
+  $('#pwid').oninput = e => { cfg.w = +e.target.value; $('#pwv').textContent = cfg.w; }; $('#psens').oninput = e => { cfg.sens = +e.target.value; $('#psv').textContent = cfg.sens; };
+  $('#pundo').onclick = () => { strokes.pop(); repaintLayer(); }; $('#pclear').onclick = () => { strokes = []; base = null; repaintLayer(); };
+  $('#pcancel').onclick = () => { m.className = ''; m.innerHTML = ''; };
+  $('#psave').onclick = async () => {
+    if (!strokes.length && !editId) return toast('쓴 내용이 없습니다', true);
+    const blob = await new Promise(r => layer.toBlob(r, 'image/png')); scheduleSave();
+    if (editId) { await Host.putImage(editId, blob); delete Host.urls[editId]; const im = DB.images.find(i => i.id === editId); if (im) { im.size = blob.size; im.created = Date.now(); } if (Host.mode === 'server') Host.urls[editId] = `/api/image/${editId}?k=${encodeURIComponent(Host.token)}&t=${Date.now()}`; }
+    else { const id = uid(); await Host.putImage(id, blob); DB.images.push({ id, date, kind: 'pen', entryId: entry ? entry.id : null, name: `펜글씨-${new Date().toTimeString().slice(0, 5).replace(':', '')}.png`, mime: 'image/png', size: blob.size, created: Date.now() }); if (entry) { entry.ink = entry.ink || []; entry.ink.push(id); entry.updated = Date.now(); } }
+    scheduleSave(); m.className = ''; m.innerHTML = ''; toast('펜글씨를 저장했습니다'); render();
+  };
+  window.__pen = { strokes: () => strokes, cfg, layer };     // 시험용
+}
+
+/* ---------------- 주별 ---------------- */
+function viewWeek(P) {
+  const s = weekStartOf(UIS.date), td = todayS();
+  P.innerHTML = `<div class="weekgrid">${Array.from({ length: 7 }, (_, i) => { const d = addD(s, i), t = toD(d), dd = DB.days[d] || {}; const es = dayEntries(d).filter(e => e.text || e.mark); const marked = es.filter(e => e.mark), photos = DB.images.filter(x => x.date === d && x.kind === 'photo').length, inks = DB.images.filter(x => x.date === d && x.kind === 'pen').length;
+    return `<div class="wd ${d === td ? 'today' : ''} ${t.getDay() === 0 ? 'sun' : t.getDay() === 6 ? 'sat' : ''}" data-d="${d}"><div class="wdh"><b>${t.getDate()}</b><span>${DOW[t.getDay()]}</span>${dd.mark ? `<i class="mi" data-tip="${esc(dayTip(d))}">${MARKS[dd.mark]}</i>` : ''}</div>
+      <div class="micons">${marked.map(e => `<i class="mi" data-tip="${esc(entryTip(e))}">${MARKS[e.mark]}</i>`).join('')}</div>
+      <div class="wlist">${es.slice(0, 7).map(e => `<div class="wl1" ${dayTip(d) ? `data-tip="${esc(entryTip(e))}"` : ''}><span class="tm">${e.hour !== null && e.hour !== undefined ? hhmm(e.hour) : ''}</span> ${esc((e.text || '').slice(0, 34))}</div>`).join('')}${es.length > 7 ? `<div class="dim">… ${es.length - 7}개 더</div>` : ''}</div>
+      ${dd.note ? `<div class="wnote">${esc(dd.note.slice(0, 60))}</div>` : ''}<div class="wfoot">${photos ? '📷' + photos : ''} ${inks ? '✎' + inks : ''}</div></div>`; }).join('')}</div>`;
+  P.onclick = e => { if (e.target.closest('.mi')) return; const w = e.target.closest('.wd'); if (w) { flip(1, () => { UIS.view = 'day'; UIS.date = w.dataset.d; render(); }); } };
+}
+
+/* ---------------- 월별 ---------------- */
+function viewMonth(P) {
+  const t = toD(UIS.date), first = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-01`, ws = DB.settings.weekStart; const gs = addD(first, -((dowOf(first) - ws + 7) % 7)); const td = todayS();
+  const names = Array.from({ length: 7 }, (_, i) => DOW[(ws + i) % 7]);
+  P.innerHTML = `<div class="monthgrid"><div class="mh">${names.map((n, i) => `<div class="${n === '일' ? 'sun' : n === '토' ? 'sat' : ''}">${n}</div>`).join('')}</div><div class="mbody2">${Array.from({ length: 42 }, (_, i) => {
+    const d = addD(gs, i), x = toD(d), inM = x.getMonth() === t.getMonth(); const es = dayEntries(d).filter(e => e.text || e.mark), dd = DB.days[d] || {}; const marked = es.filter(e => e.mark);
+    const tip = dayTip(d); const ph = DB.images.filter(z => z.date === d && z.kind === 'photo').length;
+    return `<div class="mc ${inM ? '' : 'out'} ${d === td ? 'today' : ''} ${x.getDay() === 0 ? 'sun' : x.getDay() === 6 ? 'sat' : ''}" data-d="${d}" ${tip ? `data-tip="${esc(tip)}"` : ''}><div class="mn">${x.getDate()}${dd.mark ? `<i class="mi s" data-tip="${esc(dayTip(d))}">${MARKS[dd.mark]}</i>` : ''}</div><div class="micons">${marked.slice(0, 4).map(e => `<i class="mi" data-tip="${esc(entryTip(e))}">${MARKS[e.mark]}</i>`).join('')}${marked.length > 4 ? `<small>+${marked.length - 4}</small>` : ''}</div><div class="mdots">${es.length ? `<span class="dot"></span><small>${es.length}</small>` : ''}${ph ? `<small>📷${ph}</small>` : ''}</div></div>`; }).join('')}</div></div>`;
+  P.onclick = e => { if (e.target.closest('.mi')) return; const c = e.target.closest('.mc'); if (c) flip(1, () => { UIS.view = 'day'; UIS.date = c.dataset.d; render(); }); };
+}
+
+/* ===================== 화면 : 주소록 / 웹사이트 보관함 / 설정 / 시작 ===================== */
+const CS = { q: '', sel: new Set() };
+const phoneText = c => c.phones.map(p => p.v).join(', ');
+function viewContacts(P) {
+  const q = CS.q.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+  const list = DB.contacts.filter(c => !q || c.name.toLowerCase().includes(q) || (qd && c.phones.some(p => normPhone(p.v).includes(qd) || p.v.replace(/\D/g, '').includes(qd))) || c.emails.some(e => e.v.toLowerCase().includes(q)) || (c.org || '').toLowerCase().includes(q) || (c.memo || '').toLowerCase().includes(q)).sort((a, b) => (a.name || '~').localeCompare(b.name || '~', 'ko'));
+  P.innerHTML = `<div class="chead"><input class="in" id="cq" placeholder="이름·전화번호·이메일 검색" value="${esc(CS.q)}"><button class="btn primary" id="cnew">＋ 새 연락처</button><label class="btn" for="cinp" id="cimp">구글 CSV 가져오기</label><button class="btn" id="cdup">중복 합치기</button><button class="btn" id="cdel">선택 삭제</button><button class="btn" id="cexp">CSV 내보내기</button><span class="dim">${list.length}명${list.length !== DB.contacts.length ? ' / 전체 ' + DB.contacts.length : ''}</span></div>
+    <label class="drop" id="cdrop" for="cinp">📇 구글 연락처 CSV 파일을 끌어다 놓거나 <b>눌러서 파일 찾기</b> — 전화번호가 같은 사람은 하나로 합칩니다</label><input type="file" id="cinp" accept="${CSV_ACCEPT}" multiple hidden>
+    <div class="ctwrap"><table class="ctable"><thead><tr><th><input type="checkbox" id="call"></th><th>이름</th><th>전화번호</th><th>이메일</th><th>회사/직함</th><th>메모</th></tr></thead><tbody>${list.map(c => `<tr data-id="${c.id}"><td><input type="checkbox" class="csel" ${CS.sel.has(c.id) ? 'checked' : ''}></td><td class="cn"><b>${esc(c.name || '(이름 없음)')}</b></td><td>${esc(phoneText(c))}</td><td>${esc(c.emails.map(e => e.v).join(', '))}</td><td>${esc([c.org, c.title].filter(Boolean).join(' / '))}</td><td class="cm">${esc((c.memo || '').slice(0, 40))}</td></tr>`).join('') || `<tr><td colspan="6" class="dim" style="padding:24px;text-align:center">${DB.contacts.length ? '검색 결과가 없습니다' : '주소록이 비어 있습니다. 새 연락처를 만들거나 구글 CSV 를 가져오세요.'}</td></tr>`}</tbody></table></div>`;
+  $('#cq', P).oninput = e => { CS.q = e.target.value; const pos = e.target.selectionStart; viewContacts(P); const n = $('#cq', P); n.focus(); n.setSelectionRange(pos, pos); };
+  $('#cnew', P).onclick = () => editContact(null);
+  const doImport = async files => { for (const f of files) { try { await importContactsFile(f); } catch (e) { await alertBox('읽을 수 없습니다: ' + e.message); } } render(); };
+  bindFileInput($('#cinp', P), doImport); bindDrop($('#cdrop', P), doImport);
+  $('#cdup', P).onclick = async () => { const g = findDuplicateGroups(DB.contacts); if (!g.length) return alertBox('전화번호가 겹치는 연락처가 없습니다.'); if (!await confirmBox(`전화번호가 같은 연락처 ${g.length}묶음(총 ${g.reduce((s, x) => s + x.length, 0)}명)을 한 명씩으로 합칩니다.\n이름·전화·이메일·메모는 모두 보존됩니다.`, '합치기')) return; const r = mergeDuplicates(DB.contacts); scheduleSave(); toast(`${r.groups}묶음을 합쳐 ${r.removed}명이 줄었습니다`); render(); };
+  $('#cdel', P).onclick = async () => { const n = CS.sel.size; if (!n) return toast('삭제할 연락처를 먼저 체크하세요', true); if (!await confirmBox(`선택한 ${n}명을 삭제할까요?`, '삭제')) return; DB.contacts = DB.contacts.filter(c => !CS.sel.has(c.id)); CS.sel.clear(); scheduleSave(); render(); };
+  $('#cexp', P).onclick = () => saveBlob('주소록.csv', new Blob([contactsToCSV(DB.contacts)], { type: 'text/csv' }));
+  $('#call', P).onchange = e => { list.forEach(c => e.target.checked ? CS.sel.add(c.id) : CS.sel.delete(c.id)); viewContacts(P); };
+  P.onclick = e => { if (e.target.classList.contains('csel')) { const id = e.target.closest('tr').dataset.id; e.target.checked ? CS.sel.add(id) : CS.sel.delete(id); return; } const tr = e.target.closest('tbody tr[data-id]'); if (tr && e.target.tagName !== 'INPUT') editContact(DB.contacts.find(c => c.id === tr.dataset.id)); };
+}
+async function importContactsFile(f) {
+  const inc = contactsFromGoogleCSV(await readTextFile(f)); if (!inc.length) return alertBox(`'${f.name}' 에서 연락처를 찾지 못했습니다.\n구글 연락처에서 내보낸 CSV 파일인지 확인하세요.`);
+  const sim = JSON.parse(JSON.stringify(DB.contacts)), simInc = JSON.parse(JSON.stringify(inc)); const r = addContactsMerged(sim, simInc, 'merge');
+  const mode = await dlg(`<h3 style="margin:0 0 8px">${esc(f.name)}</h3><div class="mtxt">연락처 <b>${inc.length}명</b>을 읽었습니다. 이 중 전화번호가 이미 주소록에 있는 사람은 <b>${r.merged}명</b>입니다.</div>
+    <label class="rad"><input type="radio" name="cm" value="merge" checked> <b>전화번호 기준으로 합치기</b> (새 사람 ${r.added}명 추가, ${r.merged}명은 기존 연락처에 정보 보태기)</label><label class="rad"><input type="radio" name="cm" value="add"> 모두 새로 추가 (겹쳐도 그대로 추가)</label><label class="rad"><input type="radio" name="cm" value="skip"> 겹치는 사람은 건너뛰기</label>`,
+    [{ t: '취소', v: null }, { t: '가져오기', v: m => m.querySelector('input[name=cm]:checked').value, cls: 'primary' }]);
+  if (!mode) return; const res = addContactsMerged(DB.contacts, inc, mode); scheduleSave(); toast(`추가 ${res.added}명 · 합침 ${res.merged}명${res.skipped ? ' · 건너뜀 ' + res.skipped + '명' : ''}`);
+}
+async function editContact(c) {
+  const isNew = !c; const x = c || newContact();
+  const r = await dlg(`<h3 style="margin:0 0 8px">${isNew ? '새 연락처' : '연락처 수정'}</h3><div class="form2"><label>이름</label><input class="in" id="e_n" value="${esc(x.name)}"><label>전화번호 (한 줄에 하나)</label><textarea class="in" id="e_p" rows="2">${esc(x.phones.map(p => p.v).join('\n'))}</textarea><label>이메일 (한 줄에 하나)</label><textarea class="in" id="e_m" rows="2">${esc(x.emails.map(p => p.v).join('\n'))}</textarea>
+    <label>회사</label><input class="in" id="e_o" value="${esc(x.org)}"><label>직함</label><input class="in" id="e_t" value="${esc(x.title)}"><label>생일</label><input class="in" id="e_b" value="${esc(x.birthday)}" placeholder="예: 1990-05-21"><label>주소</label><input class="in" id="e_a" value="${esc(x.address)}"><label>그룹 (쉼표로 구분)</label><input class="in" id="e_g" value="${esc((x.groups || []).join(', '))}"><label>메모</label><textarea class="in" id="e_memo" rows="3">${esc(x.memo)}</textarea></div>`,
+    [...(isNew ? [] : [{ t: '삭제', v: 'del', cls: 'danger' }]), { t: '취소', v: null }, { t: '저장', v: m => ({ name: $('#e_n', m).value.trim(), phones: $('#e_p', m).value.split(/\n/).map(s => s.trim()).filter(Boolean).map(v => ({ v, label: '' })), emails: $('#e_m', m).value.split(/\n/).map(s => s.trim()).filter(Boolean).map(v => ({ v, label: '' })), org: $('#e_o', m).value.trim(), title: $('#e_t', m).value.trim(), birthday: $('#e_b', m).value.trim(), address: $('#e_a', m).value.trim(), groups: $('#e_g', m).value.split(',').map(s => s.trim()).filter(Boolean), memo: $('#e_memo', m).value }), cls: 'primary' }], { cls: 'wideb' });
+  if (!r) return;
+  if (r === 'del') { if (await confirmBox('이 연락처를 삭제할까요?', '삭제')) { DB.contacts = DB.contacts.filter(z => z.id !== x.id); scheduleSave(); render(); } return; }
+  if (!r.name && !r.phones.length && !r.emails.length) return toast('이름이나 전화번호를 입력하세요', true);
+  Object.assign(x, r, { updated: Date.now() }); if (isNew) DB.contacts.push(x); scheduleSave(); render();
+}
+
+/* ---------------- 웹사이트 보관함 (두 번째 암호) ---------------- */
+function lockVault() { UIS.vaultPw = null; UIS.vaultItems = null; }
+setInterval(() => { if (UIS.vaultPw && Date.now() - UIS.vaultAt > 5 * 60 * 1000) { lockVault(); if (UIS.view === 'vault' && UIS.user) { toast('5분 동안 사용하지 않아 보관함을 잠갔습니다'); render(); } } }, 15000);
+document.addEventListener('pointerdown', () => { UIS.vaultAt = Date.now(); }, true);
+const safeUrl = u => { u = String(u || '').trim(); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; return /^https?:\/\//i.test(u) ? u : ''; };
+async function saveVault() { DB.vault = await vaultSeal({ items: UIS.vaultItems }, UIS.vaultPw); scheduleSave(); }
+async function verifyVaultPw(msg) { const pw = await askPw(msg || '웹사이트 암호를 다시 입력하세요'); if (pw === null) return false; const ok = await vaultOpen(DB.vault, pw); if (!ok) { toast('웹사이트 암호가 맞지 않습니다', true); return false; } return true; }
+function viewVault(P) {
+  if (!DB.vault) {
+    P.innerHTML = `<div class="vlock"><div class="vicon">🔐</div><h2>웹사이트 로그인 정보 보관함</h2><p>사이트 주소, 아이디, 비밀번호를 적어 두는 곳입니다. <b>다이어리 로그인 암호와는 다른 "웹사이트 암호"</b>를 따로 정합니다. 내용은 이 암호로 암호화되어 저장되며, 암호를 잊으면 복구할 수 없습니다.</p>
+      <label>웹사이트 암호 (6자 이상)</label><input class="in" type="password" id="v_p1"><label>암호 확인</label><input class="in" type="password" id="v_p2"><button class="btn primary wide" id="v_make">보관함 만들기</button></div>`;
+    $('#v_make', P).onclick = async () => { const a = $('#v_p1', P).value; if (a.length < 6) return toast('6자 이상 입력하세요', true); if (a !== $('#v_p2', P).value) return toast('암호 확인이 다릅니다', true); UIS.vaultPw = a; UIS.vaultItems = []; UIS.vaultAt = Date.now(); await saveVault(); toast('보관함을 만들었습니다'); render(); }; return;
+  }
+  if (!UIS.vaultItems) {
+    P.innerHTML = `<div class="vlock"><div class="vicon">🔒</div><h2>웹사이트 암호를 입력하세요</h2><p class="dim">다이어리 로그인 암호와 다른, 보관함 전용 암호입니다.</p><input class="in" type="password" id="v_pw" autocomplete="off"><button class="btn primary wide" id="v_open">열기</button><div class="links"><a href="#" id="v_lost">웹사이트 암호를 잊었어요</a></div></div>`;
+    const open = async () => { const pw = $('#v_pw', P).value; const o = await vaultOpen(DB.vault, pw); if (!o) { UIS.fails++; await new Promise(r => setTimeout(r, Math.min(UIS.fails, 5) * 500)); return toast('웹사이트 암호가 맞지 않습니다', true); } UIS.fails = 0; UIS.vaultPw = pw; UIS.vaultItems = o.items || []; UIS.vaultAt = Date.now(); render(); };
+    $('#v_open', P).onclick = open; $('#v_pw', P).onkeydown = e => { if (e.key === 'Enter') open(); }; $('#v_pw', P).focus();
+    $('#v_lost', P).onclick = async e => { e.preventDefault(); if (!await confirmBox('웹사이트 암호는 복구할 수 없습니다.\n보관함을 삭제하고 새 암호로 다시 만들 수 있습니다. (저장한 웹사이트 정보는 모두 사라집니다)', '계속')) return; const pw = await askPw('확인을 위해 다이어리 로그인 비밀번호를 입력하세요'); if (pw === null) return; if (!await checkHash(pw, DB.account.pw)) return toast('로그인 비밀번호가 맞지 않습니다', true); DB.vault = null; scheduleSave(); toast('보관함을 삭제했습니다'); render(); }; return;
+  }
+  const items = UIS.vaultItems.slice().sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ko'));
+  P.innerHTML = `<div class="chead"><span class="vh">🔓 웹사이트 로그인 정보</span><button class="btn primary" id="v_add">＋ 새 사이트</button><button class="btn" id="v_chg">웹사이트 암호 바꾸기</button><button class="btn" id="v_lock">🔒 잠그기</button><span class="dim">${items.length}개 · 5분 안 쓰면 자동 잠김</span></div>
+    <div class="ctwrap"><table class="ctable vt"><thead><tr><th>사이트</th><th>아이디</th><th>비밀번호</th><th>메모</th><th></th></tr></thead><tbody>${items.map(i => { const u = safeUrl(i.url); return `<tr data-id="${i.id}"><td class="cn">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(u)}">🔗 <b>${esc(i.title || u)}</b></a>` : `<b>${esc(i.title || '(이름 없음)')}</b>`}</td><td>${esc(i.loginId || '')} ${i.loginId ? '<button class="btn s cpid">복사</button>' : ''}</td><td><span class="pwv">${i.password ? '••••••••' : ''}</span> ${i.password ? '<button class="btn s showpw">보기</button><button class="btn s cppw">복사</button>' : ''}</td><td class="cm">${esc((i.memo || '').slice(0, 50))}</td><td><button class="btn s eit">수정</button><button class="btn s dit">삭제</button></td></tr>`; }).join('') || '<tr><td colspan="5" class="dim" style="padding:24px;text-align:center">저장된 사이트가 없습니다.</td></tr>'}</tbody></table></div>
+    <div class="note">비밀번호는 평소에는 가려져 있고, <b>[보기]·[복사]를 누를 때마다 웹사이트 암호를 다시 입력</b>해야 합니다.</div>`;
+  $('#v_add', P).onclick = () => editVaultItem(null); $('#v_lock', P).onclick = () => { lockVault(); render(); };
+  $('#v_chg', P).onclick = async () => { if (!await verifyVaultPw('현재 웹사이트 암호를 입력하세요')) return; const n = await askPw('새 웹사이트 암호 (6자 이상)'); if (n === null) return; if (n.length < 6) return toast('6자 이상 입력하세요', true); const n2 = await askPw('새 웹사이트 암호를 한 번 더 입력하세요'); if (n !== n2) return toast('확인 암호가 다릅니다', true); UIS.vaultPw = n; await saveVault(); toast('웹사이트 암호를 바꾸었습니다'); };
+  P.onclick = async e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return; const it = UIS.vaultItems.find(z => z.id === tr.dataset.id); if (!it) return;
+    if (e.target.classList.contains('cpid')) { navigator.clipboard && navigator.clipboard.writeText(it.loginId); toast('아이디를 복사했습니다'); }
+    else if (e.target.classList.contains('showpw')) { if (!await verifyVaultPw()) return; const sp = tr.querySelector('.pwv'); sp.textContent = it.password; e.target.disabled = true; setTimeout(() => { sp.textContent = '••••••••'; e.target.disabled = false; }, 10000); }
+    else if (e.target.classList.contains('cppw')) { if (!await verifyVaultPw()) return; navigator.clipboard && navigator.clipboard.writeText(it.password); toast('비밀번호를 복사했습니다 (다른 곳에 붙여넣은 뒤 클립보드를 비우세요)'); }
+    else if (e.target.classList.contains('eit')) editVaultItem(it);
+    else if (e.target.classList.contains('dit')) { if (await confirmBox(`'${it.title || it.url}' 정보를 삭제할까요?`, '삭제')) { UIS.vaultItems = UIS.vaultItems.filter(z => z.id !== it.id); await saveVault(); render(); } }
+  };
+}
+async function editVaultItem(it) {
+  const isNew = !it; const x = it || { id: uid(), title: '', url: '', loginId: '', password: '', memo: '' };
+  if (!isNew && !await verifyVaultPw('수정하려면 웹사이트 암호를 다시 입력하세요')) return;
+  const r = await dlg(`<h3 style="margin:0 0 8px">${isNew ? '새 사이트' : '사이트 수정'}</h3><div class="form2"><label>이름</label><input class="in" id="w_t" value="${esc(x.title)}" placeholder="예: 네이버"><label>주소 (링크)</label><input class="in" id="w_u" value="${esc(x.url)}" placeholder="https://..."><label>아이디</label><input class="in" id="w_i" value="${esc(x.loginId)}" autocomplete="off"><label>비밀번호${isNew ? '' : ' (바꾸지 않으려면 비워 두세요)'}</label><input class="in" type="password" id="w_p" autocomplete="new-password"><label>메모</label><textarea class="in" id="w_m" rows="3">${esc(x.memo)}</textarea></div>`,
+    [{ t: '취소', v: null }, { t: '저장', v: m => ({ title: $('#w_t', m).value.trim(), url: $('#w_u', m).value.trim(), loginId: $('#w_i', m).value.trim(), pw: $('#w_p', m).value, memo: $('#w_m', m).value }), cls: 'primary' }], { cls: 'wideb' });
+  if (!r) return; if (!r.title && !r.url) return toast('이름이나 주소를 입력하세요', true);
+  x.title = r.title; x.url = r.url; x.loginId = r.loginId; x.memo = r.memo; if (isNew || r.pw) x.password = r.pw; x.updated = Date.now(); if (isNew) UIS.vaultItems.push(x);
+  await saveVault(); render();
+}
+async function mergeVaultFromBackup(src) {      // 백업의 보관함을 추가 방식으로 합치기
+  if (!await confirmBox('백업 파일에 웹사이트 로그인 정보 보관함이 들어 있습니다.\n함께 추가할까요? (백업 때 쓴 웹사이트 암호가 필요합니다)', '추가')) return 0;
+  const bp = await askPw('백업 파일의 웹사이트 암호를 입력하세요'); if (bp === null) return 0; const so = await vaultOpen(src, bp); if (!so) { await alertBox('백업의 웹사이트 암호가 맞지 않아 보관함은 건너뜁니다.'); return 0; }
+  if (!DB.vault) { DB.vault = src; return (so.items || []).length; }
+  const lp = await askPw('이 다이어리의 웹사이트 암호를 입력하세요'); if (lp === null) return 0; const lo = await vaultOpen(DB.vault, lp); if (!lo) { await alertBox('웹사이트 암호가 맞지 않아 보관함은 건너뜁니다.'); return 0; }
+  const key = i => (i.url || '') + '|' + (i.loginId || ''); const have = new Set((lo.items || []).map(key)); let n = 0; for (const i of so.items || []) if (!have.has(key(i))) { lo.items.push(Object.assign({}, i, { id: uid() })); n++; }
+  DB.vault = await vaultSeal(lo, lp); UIS.vaultPw = null; UIS.vaultItems = null; return n;
+}
+
+/* ---------------- 설정 ---------------- */
+function viewSettings(P) {
+  const s = DB.settings, srv = Host.mode === 'server';
+  P.innerHTML = `<div class="setgrid">
+   <section class="box"><div class="sechd">스킨 (색깔)</div><div class="skins">${SKINS.map(([k, n]) => `<button class="skinchip sk-${k} ${s.skin === k ? 'on' : ''}" data-skin="${k}"><i></i><i></i><i></i><span>${n}</span></button>`).join('')}</div></section>
+   <section class="box"><div class="sechd">보기</div><div class="form2"><label>한 주의 시작</label><select class="in" id="s_ws"><option value="1" ${s.weekStart === 1 ? 'selected' : ''}>월요일</option><option value="0" ${s.weekStart === 0 ? 'selected' : ''}>일요일</option></select>
+     <label>일별 기록 시작 시각</label><select class="in" id="s_ds">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${s.dayStart === h ? 'selected' : ''}>${hhmm(h)}</option>`).join('')}</select><label>일별 기록 끝 시각</label><select class="in" id="s_de">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${s.dayEnd === h ? 'selected' : ''}>${hhmm(h)}</option>`).join('')}</select></div></section>
+   <section class="box wide"><div class="sechd">저장 위치</div>${Host.mode === 'fsa' ? `<div class="note" style="margin:0 0 8px">📁 지금 <b>폴더</b>에 저장 중입니다. 데이터: <b>${esc(Fsa.data.name)}</b> · 이미지: <b>${esc(Fsa.img ? Fsa.img.name : Fsa.data.name + ' 안의 images')}</b><br><span class="dim">(보안상 브라우저는 폴더 이름만 보여 줍니다. 일기는 diary_data.json, 사진은 이미지 폴더의 파일로 저장됩니다.)</span></div><div class="row"><button class="btn" id="f_pick">다른 폴더로 바꾸기</button><button class="btn" id="f_off">폴더 연결 끊기</button></div>` : (!srv && FSA_OK) ? `<div class="note" style="margin:0 0 8px">지금은 앱(브라우저) 내부 저장소에 저장 중입니다. 원하는 폴더에 일기·사진을 파일로 저장하려면 아래를 누르세요. 용량 제한은 없습니다.<br><span class="dim">※ 바탕화면·문서·다운로드 폴더 <b>자체</b>는 브라우저가 막습니다. 그 안에 새 폴더(예: 문서\\MyDiary, D:\\다이어리)를 만들어 고르세요.</span></div><button class="btn primary" id="f_pick">저장 폴더 지정하기</button>` : ''}${srv ? `<div class="form2"><label>데이터 폴더 (일기·주소록 등)</label><div class="row"><input class="in" id="s_dd" value="${esc(Host.info.dataDir || '')}"><button class="btn s" data-pick="s_dd">찾아보기</button></div><label>이미지 폴더 (사진·펜글씨)</label><div class="row"><input class="in" id="s_id" value="${esc(Host.info.imageDir || '')}"><button class="btn s" data-pick="s_id">찾아보기</button></div></div>
+     <label class="rad"><input type="checkbox" id="s_mv" checked> 기존 파일을 새 폴더로 옮기기</label><button class="btn primary" id="s_apply">폴더 적용</button><div class="dim" style="margin-top:6px">폴더를 바꾸면 이후 올리는 사진과 데이터가 그 폴더에 저장됩니다. 용량 제한은 없고, 컴퓨터의 빈 공간만큼 쓸 수 있습니다.</div>` : ''}${(!srv && !FSA_OK && Host.mode !== 'fsa') ? `<div class="note">이 기기(안드로이드/브라우저)에서는 앱 내부 저장소에 안전하게 저장됩니다. 다른 기기와 주고받을 때는 아래 [백업 파일 만들기]와 [추가 업로드]를 사용하세요. 사진은 용량 제한 없이 기기 저장 공간만큼 넣을 수 있습니다.</div>` : ''}</section>
+   <section class="box wide"><div class="sechd">백업 · 업로드 (추가 방식)</div><div class="dim" style="margin-bottom:8px">일기 ${DB.entries.length}건 · 사진/펜글씨 ${DB.images.length}장 · 주소록 ${DB.contacts.length}명 · 웹사이트 ${DB.vault ? '있음' : '없음'}</div><div class="row"><button class="btn primary" id="s_bk">백업 파일 만들기 (.zip)</button></div>
+     <label class="drop" id="s_drop" for="sinp">⬆ 백업 파일(.zip)을 끌어다 놓거나 <b>눌러서 파일 찾기</b><br><span class="dim">올린 파일에서 <b>내 다이어리에 없는 것만 추가</b>합니다. 이미 있는 내용은 바꾸거나 지우지 않습니다. (주소록은 전화번호 기준으로 합칩니다)</span></label><input type="file" id="sinp" accept="${ZIP_ACCEPT}" hidden></section>
+   <section class="box"><div class="sechd">계정</div><div class="col"><button class="btn" id="s_pw">비밀번호 바꾸기</button><button class="btn" id="s_q">비밀번호 찾기 질문 바꾸기</button><button class="btn" id="s_rc">새 복구 코드 만들기</button></div><div class="dim" style="margin-top:6px">아이디: ${esc(DB.account.id)}</div></section>
+   <section class="box"><div class="sechd">초기화</div><div class="dim" style="margin-bottom:8px">모든 일기·사진·주소록·웹사이트 정보·계정을 지우고 처음 상태로 되돌립니다.</div><button class="btn danger" id="s_reset">모든 데이터 초기화</button></section>
+   <section class="box wide dim"><b>나의 다이어리 버전 ${APP_VERSION}</b> · 저장 방식: ${srv ? 'Windows 폴더 (' + esc(Host.info.dataDir || '') + ')' : '앱 내부 저장소'} · 로그인 암호는 화면 잠금용이며, 웹사이트 보관함만 별도로 암호화됩니다.</section></div>`;
+  $$('.skinchip', P).forEach(b => b.onclick = () => { DB.settings.skin = b.dataset.skin; applySkin(); scheduleSave(); render(); });
+  const set = (id, key) => { const e = $(id, P); e.onchange = () => { DB.settings[key] = +e.value; if (DB.settings.dayStart > DB.settings.dayEnd) { DB.settings.dayEnd = DB.settings.dayStart; } scheduleSave(); render(); }; };
+  set('#s_ws', 'weekStart'); set('#s_ds', 'dayStart'); set('#s_de', 'dayEnd');
+  $$('[data-pick]', P).forEach(b => b.onclick = async () => { try { const r = await (await Host.api('/api/pick_folder', { method: 'POST' })).json(); if (r.path) $('#' + b.dataset.pick, P).value = r.path; } catch (e) { toast('폴더 선택 창을 열지 못했습니다. 경로를 직접 입력하세요', true); } });
+  if ($('#f_pick', P)) $('#f_pick', P).onclick = chooseFolders;
+  if ($('#f_off', P)) $('#f_off', P).onclick = async () => { const c = await dlg('<div class="mtxt"><b>폴더 연결을 끊고 앱 내부 저장소로 돌아갑니다.</b><br>폴더의 파일은 지우지 않습니다.</div><label class="rad"><input type="radio" name="fo" value="copy" checked> 폴더의 데이터를 앱 내부로 복사하고 끊기 (권장)</label><label class="rad"><input type="radio" name="fo" value="no"> 복사 없이 끊기 (앱 내부에 예전 사본이 있으면 그것을 씁니다)</label>', [{ t: '취소', v: null }, { t: '끊기', v: m => m.querySelector('input[name=fo]:checked').value, cls: 'primary' }]); if (!c) return; toast('처리 중…'); await flushSave(); await disconnectFolders(c === 'copy', (n, t) => setSaveState(`복사 ${n}/${t}`)); toast('폴더 연결을 끊었습니다'); render(); };
+  if (srv) $('#s_apply', P).onclick = async () => { const b = { dataDir: $('#s_dd', P).value.trim(), imageDir: $('#s_id', P).value.trim(), move: $('#s_mv', P).checked }; if (!b.dataDir || !b.imageDir) return toast('폴더 경로를 입력하세요', true); await flushSave(); try { let r = await (await Host.api('/api/host', { method: 'POST', body: JSON.stringify(b), headers: { 'Content-Type': 'application/json' } })).json();
+      if (r.conflict) { const c = await dlg('<div class="mtxt"><b>그 폴더에 이미 다이어리 데이터가 있습니다.</b><br>어떻게 할까요?</div><label class="rad"><input type="radio" name="cf" value="use" checked> <b>그 폴더의 데이터 사용</b> (현재 데이터는 지금 폴더에 그대로 남습니다)</label><label class="rad"><input type="radio" name="cf" value="overwrite"> <b>현재 데이터로 바꾸기</b> (그 폴더의 기존 데이터는 diary_data.before-날짜.json 으로 보관됩니다)</label>', [{ t: '취소', v: null }, { t: '확인', v: m => m.querySelector('input[name=cf]:checked').value, cls: 'primary' }]); if (!c) return; b.conflict = c; r = await (await Host.api('/api/host', { method: 'POST', body: JSON.stringify(b), headers: { 'Content-Type': 'application/json' } })).json(); }
+      if (r.error) return alertBox(r.error); Host.info = r.info;
+      if (b.conflict === 'use') { const d2 = await Host.loadDB(); DB = Object.assign(defaultDB(), d2 || {}); DB.settings = Object.assign(defaultDB().settings, (d2 || {}).settings || {}); applySkin(); await alertBox('저장 폴더를 바꾸고 그 폴더의 데이터를 불러왔습니다. 다시 로그인하세요.'); renderAuth(DB.account ? 'login' : 'setup'); return; }
+      await alertBox('저장 폴더를 바꾸었습니다.' + (r.moved ? `\n파일 ${r.moved}개를 옮겼습니다.` : '')); render(); } catch (e) { alertBox('폴더를 바꾸지 못했습니다: ' + e.message); } };
+  $('#s_bk', P).onclick = async () => { toast('백업 파일을 만드는 중…'); try { const r = await buildBackup(); const d = new Date(); await saveBlob(`다이어리백업_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.zip`, r.blob); toast(`백업 파일을 만들었습니다 (사진 ${r.images}장)`); } catch (e) { alertBox('백업을 만들지 못했습니다: ' + e.message); } };
+  const doUp = async files => { for (const f of files) { try { toast('올리는 중…'); const r = await importBackup(f, mergeVaultFromBackup); await alertBox(`'${f.name}' 을(를) 추가했습니다.\n\n일기 ${r.entries}건 · 하루 메모 ${r.days}건 · 사진 ${r.images}장\n주소록: 새로 ${r.contacts.added}명, 합침 ${r.contacts.merged}명\n웹사이트 정보 ${r.vault}건`); } catch (e) { await alertBox('올리지 못했습니다: ' + e.message); } } render(); };
+  bindFileInput($('#sinp', P), doUp); bindDrop($('#s_drop', P), doUp);
+  $('#s_pw', P).onclick = async () => { const cur = await askPw('현재 로그인 비밀번호'); if (cur === null) return; if (!await checkHash(cur, DB.account.pw)) return toast('현재 비밀번호가 맞지 않습니다', true); const n = await askPw('새 비밀번호 (4자 이상)'); if (n === null) return; if (n.length < 4) return toast('4자 이상 입력하세요', true); if (n !== await askPw('새 비밀번호를 한 번 더 입력하세요')) return toast('확인 비밀번호가 다릅니다', true); DB.account.pw = await makeHash(n); await flushSave(); toast('비밀번호를 바꾸었습니다'); };
+  $('#s_q', P).onclick = async () => { const cur = await askPw('로그인 비밀번호를 입력하세요'); if (cur === null) return; if (!await checkHash(cur, DB.account.pw)) return toast('비밀번호가 맞지 않습니다', true); const r = await dlg(`<label>질문</label><select class="in" id="q_q">${QUESTIONS.map(q => `<option ${q === DB.account.q ? 'selected' : ''}>${q}</option>`).join('')}</select><label>답</label><input class="in" id="q_a" autocomplete="off">`, [{ t: '취소', v: null }, { t: '저장', v: m => ({ q: $('#q_q', m).value, a: $('#q_a', m).value }), cls: 'primary' }]); if (!r || !normAns(r.a)) return; DB.account.q = r.q; DB.account.a = await makeHash(normAns(r.a)); await flushSave(); toast('저장했습니다'); };
+  $('#s_rc', P).onclick = async () => { const cur = await askPw('로그인 비밀번호를 입력하세요'); if (cur === null) return; if (!await checkHash(cur, DB.account.pw)) return toast('비밀번호가 맞지 않습니다', true); const code = newRecoveryCode(); DB.account.rc = await makeHash(code.replace(/-/g, '')); await flushSave(); await dlg(`<div class="mtxt">새 복구 코드입니다. 이전 코드는 더 이상 쓸 수 없습니다.</div><div class="code">${code}</div>`, [{ t: '적어 두었습니다', v: true, cls: 'primary' }], { noesc: true }); };
+  $('#s_reset', P).onclick = async () => { const cur = await askPw('로그인 비밀번호를 입력하세요'); if (cur === null) return; if (!await checkHash(cur, DB.account.pw)) return toast('비밀번호가 맞지 않습니다', true); const t = await dlg(`<div class="warnbox">모든 데이터가 삭제됩니다. 되돌릴 수 없습니다.<br>먼저 백업 파일을 만들어 두는 것을 권합니다.</div><label>확인을 위해 <b>초기화</b> 라고 입력하세요</label><input class="in" id="rs_t" autocomplete="off">`, [{ t: '취소', v: null }, { t: '삭제하고 초기화', v: m => $('#rs_t', m).value.trim(), cls: 'danger' }]); if (t !== '초기화') { if (t !== null) toast("'초기화' 를 정확히 입력하세요", true); return; } await Host.wipe(); DB = defaultDB(); applySkin(); await flushSave(); toast('초기화했습니다'); renderAuth('setup'); };
+}
+
+async function chooseFolders() {
+  let data, img = null;
+  try { data = await window.showDirectoryPicker({ id: 'mydiary-data', mode: 'readwrite' }); } catch (e) { if (e && e.name !== 'AbortError') alertBox('이 폴더는 선택할 수 없습니다.\n바탕화면·문서·다운로드 폴더 자체나 시스템 폴더는 브라우저가 막습니다. 그 안에 새 폴더를 만들어 고르세요.\n(' + e.message + ')'); return; }
+  const sep = await dlg(`<div class="mtxt"><b>데이터 폴더:</b> ${esc(data.name)}<br>사진·펜글씨(이미지)는 어디에 저장할까요?</div><label class="rad"><input type="radio" name="sp" value="same" checked> 같은 폴더 안의 <b>images</b> 폴더 (자동으로 만듭니다)</label><label class="rad"><input type="radio" name="sp" value="sep"> <b>다른 폴더</b>를 따로 고르기</label>`, [{ t: '취소', v: null }, { t: '다음', v: m => m.querySelector('input[name=sp]:checked').value, cls: 'primary' }]);
+  if (!sep) return;
+  if (sep === 'sep') { try { img = await window.showDirectoryPicker({ id: 'mydiary-img', mode: 'readwrite' }); } catch (e) { if (e && e.name !== 'AbortError') alertBox('이 폴더는 선택할 수 없습니다.\\n(' + e.message + ')'); return; } }
+  let how = 'migrate'; const probe = makeFsa({ data, img });
+  if (await probe.hasDB()) { const c = await dlg('<div class="mtxt"><b>그 폴더에 이미 다이어리 데이터(diary_data.json)가 있습니다.</b><br>어떻게 할까요?</div><label class="rad"><input type="radio" name="cf" value="use" checked> <b>그 폴더의 데이터를 사용</b> (지금 데이터는 앱 내부에 그대로 남습니다)</label><label class="rad"><input type="radio" name="cf" value="migrate"> <b>지금 데이터를 그 폴더로 옮기기</b> (그 폴더의 기존 데이터는 diary_data.before-날짜.json 으로 보관)</label>', [{ t: '취소', v: null }, { t: '확인', v: m => m.querySelector('input[name=cf]:checked').value, cls: 'primary' }]); if (!c) return; how = c; }
+  try {
+    toast('폴더로 옮기는 중…'); await flushSave(); const r = await connectFolders(data, img, how, (n, t) => setSaveState(`사진 복사 ${n}/${t}`));
+    if (how === 'use') { DB = Object.assign(defaultDB(), r || {}); DB.settings = Object.assign(defaultDB().settings, (r || {}).settings || {}); applySkin(); await alertBox('저장 폴더를 바꾸고 그 폴더의 데이터를 불러왔습니다. 다시 로그인하세요.'); renderAuth(DB.account ? 'login' : 'setup'); return; }
+    await flushSave(); await alertBox('저장 폴더를 지정했습니다. 앞으로 일기와 사진이 이 폴더에 파일로 저장됩니다.'); render();
+  } catch (e) { await alertBox('폴더를 연결하지 못했습니다: ' + e.message); }
+}
+function renderFsaGate() {
+  const n1 = Fsa.data.name, n2 = Fsa.img ? Fsa.img.name : n1 + ' / images';
+  authShell(`<p class="sub">저장 폴더 연결</p><div class="mtxt" style="text-align:center">일기와 사진이 저장된 폴더에 접근하려면<br>허용이 필요합니다.<br><b>${esc(n1)}</b> · <span class="dim">${esc(n2)}</span></div><button class="btn primary wide" id="g_ok">폴더 접근 허용하고 열기</button>
+    <div class="links" style="flex-direction:column;gap:8px"><a href="#" id="g_idb">이번에는 앱 내부 저장소로 열기</a><a href="#" id="g_off">폴더 연결 해제</a></div>`);
+  $('#g_ok').onclick = async () => { try { if (await Fsa.perm(true)) { Host.mode = 'fsa'; await bootLoad(); } else toast('허용되지 않았습니다. 다시 눌러 [허용]을 선택하세요', true); } catch (e) { toast('폴더를 열지 못했습니다: ' + e.message, true); } };
+  $('#g_idb').onclick = async e => { e.preventDefault(); Host.mode = 'idb'; await bootLoad(); };
+  $('#g_off').onclick = async e => { e.preventDefault(); if (!await confirmBox('폴더 연결을 해제할까요? (폴더의 파일은 지우지 않습니다)', '해제')) return; await idbDel('kv', 'fsa'); Fsa = null; Host.mode = 'idb'; await bootLoad(); };
+}
+async function bootLoad() {
+  let d = null; try { d = await Host.loadDB(); } catch (e) { }
+  DB = defaultDB(); if (d && d.v) { DB = Object.assign(defaultDB(), d); DB.settings = Object.assign(defaultDB().settings, d.settings || {}); }
+  applySkin(); renderAuth();
+}
+
+/* ---------------- 시작 ---------------- */
+(async function boot() {
+  await Host.init();
+  if (Host.mode === 'fsa-locked') { applySkin(); renderFsaGate(); } else await bootLoad();
+  if (Host.mode === 'server') { const hb = () => Host.api('/api/hb', { method: 'POST' }).catch(() => { }); hb(); setInterval(hb, 4000); }
+  window.addEventListener('pagehide', () => { if (UIS.user) flushSave(); });
+  window.__DIARY = { connectFolders, disconnectFolders, bootLoad, get Fsa() { return Fsa; }, APP_VERSION, MARKS, MARK_LIST, get DB() { return DB; }, set DB(v) { DB = v; }, UIS, Host, render, go, setDate, flushSave, normPhone, contactsFromGoogleCSV, addContactsMerged, makeZip, readZip, buildBackup, importBackup };
+})();
+
+
+</script></body></html>
